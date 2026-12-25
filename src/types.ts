@@ -16,6 +16,16 @@ export interface DiscVariant {
   wear: number
 }
 
+/** Foto real del disco, en Cover Art Archive. El círculo (centro y radio) va en fracciones del ancho de la foto. */
+export interface DiscPhoto {
+  url: string
+  x: number
+  y: number
+  r: number
+  /** true = el círculo es el disco entero; false = solo la galleta de un vinilo. */
+  whole: boolean
+}
+
 export type Status = 'wanted' | 'acquired' | 'archived'
 
 /** De dónde salieron los datos autocompletados. */
@@ -55,6 +65,12 @@ export interface AlbumItem extends ItemBase {
   format: string
   tracklist: string[]
   disc: DiscVariant
+  /** El segundo disco de un álbum doble, con su propio aspecto. Ausente = se dibuja uno solo. */
+  disc2?: DiscVariant
+  /** null = no hay; ausente = todavía no se busca. */
+  discPhoto?: DiscPhoto | null
+  /** true = se ve el disco creado a mano aunque haya foto. La foto se conserva, para poder volver a ella. */
+  drawn?: boolean
 }
 
 /** Una categoría nueva se agrega aquí: `AlbumItem | BookItem`. */
@@ -67,12 +83,19 @@ export interface Tier {
   color: string
 }
 
+/** Cómo se mueve una etiqueta: destello, arcoíris o latido. */
+export type TagEffect = 'shine' | 'holo' | 'pulse'
+
 /** El orden de `tiers` y de `items` es el orden en pantalla. */
 export interface Wishlist {
   version: 1
   title: string
   /** true mientras la lista sea la de ejemplo. */
   sample: boolean
+  /** Color elegido (#rrggbb) para cada etiqueta; las que faltan usan uno automático. */
+  tagColors?: Record<string, string>
+  /** Efecto de cada etiqueta; las que faltan quedan quietas. */
+  tagEffects?: Record<string, TagEffect>
   tiers: Tier[]
   items: WishlistItem[]
 }

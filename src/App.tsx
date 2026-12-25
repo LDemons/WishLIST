@@ -6,8 +6,9 @@ import { Detail } from './components/Detail'
 import { FilterBar } from './components/FilterBar'
 import { ItemForm } from './components/ItemForm'
 import { Modal } from './components/Modal'
+import { TagEditor, TagStyles } from './components/Tag'
 import { TierBoard } from './components/TierBoard'
-import { filterItems, NO_FILTERS } from './model'
+import { filterItems, NO_FILTERS, renameTag } from './model'
 import type { Status, Tier, WishlistItem } from './types'
 import { OWNER, useWishlist } from './useWishlist'
 
@@ -67,6 +68,11 @@ export function App() {
     if (filters.tierId === tier.id) setFilters({ ...filters, tierId: '' })
     say(`Nivel ${tier.name} quitado.${moved ? ` Sus discos (${moved}) pasan a ${heir.name}.` : ''}`)
   }
+  const rename = (from: string, to: string) => {
+    update((d) => renameTag(d, from, to))
+    setFilters((f) => ({ ...f, tags: [...new Set(f.tags.map((t) => (t === from ? to : t)))] }))
+    say(knownTags.includes(to) ? `${from} se junta con ${to}.` : `${from} ahora se llama ${to}.`)
+  }
   // el foco vuelve al disco del que salió la ficha
   const refocus = () => {
     if (document.activeElement !== document.body) return
@@ -76,6 +82,7 @@ export function App() {
   }
 
   return (
+    <TagStyles value={data}>
     <main>
       <header className="top">
         {OWNER && editing ? (
@@ -90,7 +97,7 @@ export function App() {
           </div>
           {OWNER && (
             <>
-              <button type="button" aria-pressed={editing} onClick={() => { setEditing(!editing); if (!editing) setView('tiers') }}>{editing ? 'Listo' : 'Editar niveles'}</button>
+              <button type="button" aria-pressed={editing} onClick={() => { setEditing(!editing); if (!editing) setView('tiers') }}>{editing ? 'Listo' : 'Editar lista'}</button>
               <button type="button" className="primary" onClick={() => open({ type: 'add' })}>Agregar disco</button>
             </>
           )}
@@ -113,6 +120,17 @@ export function App() {
       )}
 
       {data.items.length > 0 && <FilterBar items={data.items} tiers={tiers} filters={filters} owner={OWNER} onChange={setFilters} />}
+
+      {arranging && knownTags.length > 0 && (
+        <TagEditor
+          tags={knownTags} onRename={rename}
+          onColor={(tag, color) => update((d) => ({ ...d, tagColors: { ...d.tagColors, [tag]: color } }))}
+          onEffect={(tag, effect) => update((d) => {
+            const { [tag]: _, ...others } = d.tagEffects ?? {}
+            return { ...d, tagEffects: effect ? { ...others, [tag]: effect } : others }
+          })}
+        />
+      )}
 
       {!items.length && !arranging ? (
         <section className="empty">
@@ -164,5 +182,6 @@ export function App() {
 
       <p className="status" role="status" data-on={message ? '' : undefined}>{message}</p>
     </main>
+    </TagStyles>
   )
 }

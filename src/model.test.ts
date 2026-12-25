@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest'
-import { byColor, describeMedia, fromText, parseInput, stripNoise, suggestDisc, textQuery, toCandidates } from './autofill'
-import { blankItem, filterItems, inkOn, moveItem, NO_FILTERS, parseWishlist } from './model'
+import { byColor, describeMedia, fromText, latinName, mentionedArtist, parseInput, stripNoise, suggestDisc, textQuery, toCandidates } from './autofill'
+import { findDisc } from './circle'
+import { bestPhoto } from './discogs'
+import { blankItem, filterItems, inkOn, moveItem, NO_FILTERS, parseWishlist, renameTag, tagColor } from './model'
 
 test('deduce el color de comentarios reales de MusicBrainz', () => {
   expect(suggestDisc('red transparent')).toMatchObject({ pattern: 'solid', colors: ['#c4232b'], translucent: true })
@@ -45,6 +47,22 @@ test('los álbumes sin el formato pedido salen después, una vez y sin datos de 
   expect(found[1]).toMatchObject({ kind: 'vinyl', albumOnly: true, year: null, country: '', format: 'LP 12"' })
 })
 
+test('junta romaji e inglés y reconoce al artista en los dos alfabetos', () => {
+  const release = (id: string, title: string, script: string, language: string | null, format = 'CD', status = 'Official') =>
+    ({ id, title, status, media: [{ format }], 'text-representation': { script, language }, 'release-group': { id: 'g' }, 'artist-credit': [{ name: '米津玄師', artist: { name: '米津玄師', 'sort-name': 'Yonezu, Kenshi' } }] })
+  const jp = release('1', '盗作', 'Jpan', 'jpn')
+  const all = [release('3', 'Plagiarism', 'Latn', 'eng', 'Digital Media'), release('2', 'Tousaku', 'Latn', null, 'CD', 'Pseudo-Release'), jp]
+  expect(toCandidates(all, 'cd')).toMatchObject([{ id: '1', title: 'Tousaku / Plagiarism', artist: 'Kenshi Yonezu' }])
+  expect(latinName('盗作', [{ title: '盗作', from: jp }])).toBe('盗作')
+  expect(latinName('Nevermind (Deluxe)', [{ title: 'Nevermind', from: release('4', 'Nevermind', 'Latn', 'eng') }])).toBe('Nevermind (Deluxe)')
+
+  const artists = [{ id: 'l', name: 'Elma', 'sort-name': 'Elma' }, { id: 'y', name: 'ヨルシカ', 'sort-name': 'Yorushika' }, { id: 'k', name: '米津玄師', 'sort-name': 'Yonezu, Kenshi' }]
+  expect(mentionedArtist('YORUSHIKA - Elma', artists)).toEqual({ id: 'y', rest: ['Elma'] })
+  expect(mentionedArtist('ヨルシカ', artists)).toEqual({ id: 'y', rest: [] })
+  expect(mentionedArtist('kenshi yonezu', artists)).toEqual({ id: 'k', rest: [] })
+  expect(mentionedArtist('kenshi elma', artists)).toBeNull()
+})
+
 test('distingue vinilos de CD', () => {
   expect(describeMedia([{ format: '12" Vinyl' }, { format: '12" Vinyl' }, { format: 'CD' }], 'vinyl')).toEqual({ kind: 'vinyl', format: '2×LP 12"' })
   expect(describeMedia([{ format: 'Enhanced CD' }], 'vinyl')).toEqual({ kind: 'cd', format: 'CD' })
@@ -72,12 +90,64 @@ test('filtra por texto sin tildes, etiqueta y década', () => {
   expect(filterItems([item], { ...NO_FILTERS, status: 'archived' })).toHaveLength(0)
 })
 
+test('encuentra el disco o la galleta en una foto y descarta lo que no es un disco', () => {
+  const draw = (color: (d: number, x: number) => number) => {
+    const data = Array.from({ length: 160 * 160 }, (_, i) => [i % 160, Math.floor(i / 160)]).flatMap(([x, y]) => {
+      const c = color(Math.hypot(x - 82, y - 79), x)
+      return [c, c, c, 255]
+    })
+    return findDisc({ data, width: 160, height: 160 })
+  }
+  const label = draw((d) => (d < 62 ? 220 : 20))!
+  expect(label.outer.x).toBeCloseTo(82 / 160, 1)
+  expect(label.outer.r).toBeCloseTo(62 / 160, 1)
+  expect(label.label).toBeNull()
+  expect(draw((d) => (d < 25 ? 220 : d < 75 ? 20 : 250))!.label!.r).toBeCloseTo(25 / 160, 1)
+  // una galleta con un anillo impreso a un tercio: el agujero grande delata que no es el disco entero
+  expect(draw((d) => (d < 6 ? 250 : d < 25 ? 90 : d < 75 ? 20 : 250))!.label).toBeNull()
+  expect(draw((_, x) => (x < 80 ? 220 : 20))).toBeNull()
+})
+
+test('de las fotos sin etiquetar de Discogs elige el disco y no las portadas', () => {
+  const circle = { x: 0.5, y: 0.5, r: 0.49 }
+  const label = { ...circle, r: 0.16 }
+  const photo = (url: string, score: number, fill: number, entire: boolean) => ({ url, found: { outer: circle, label: entire ? label : null, score, fill } })
+  const cover = photo('portada', 86, 0.43, true)
+  const code = photo('código de barras', 109, 0.35, true)
+  const side = photo('galleta', 303, 0.49, false)
+  const disc = photo('disco', 287, 0.5, true)
+  expect(bestPhoto([cover, code, { url: 'nada', found: null }], 'vinyl', true)).toBeNull()
+  expect(bestPhoto([cover, side, disc], 'vinyl', true)).toEqual({ url: 'disco', ...circle, whole: true })
+  expect(bestPhoto([side, disc], 'vinyl', false)).toEqual({ url: 'disco', ...label, whole: false })
+  expect(bestPhoto([side], 'vinyl', true)).toEqual({ url: 'galleta', ...circle, whole: false })
+})
+
+test('renombra etiquetas sin perder su color ni su efecto y descarta los inválidos', () => {
+  const item = (tags: string[]) => ({ ...blankItem('s'), title: 'x', tags })
+  const list = parseWishlist({ version: 1, tiers: [{ id: 's' }], tagColors: { grail: '#112233', roto: 'red;}' }, tagEffects: { grail: 'shine', urgente: 'pulse', roto: 'x' }, items: [item(['grail', 'urgente']), item(['favorito'])] })!
+  expect(list.tagColors).toEqual({ grail: '#112233' })
+  expect(list.tagEffects).toEqual({ grail: 'shine', urgente: 'pulse' })
+  expect(renameTag(list, 'grail', 'joya').tagEffects).toEqual({ joya: 'shine', urgente: 'pulse' })
+  const renamed = renameTag(list, 'grail', 'joya')
+  expect(renamed).toMatchObject({ tagColors: { joya: '#112233' }, items: [{ tags: ['joya', 'urgente'] }, { tags: ['favorito'] }] })
+  expect(renameTag(list, 'favorito', 'fav').tagColors?.fav).toBe(tagColor('favorito', {}))
+  const merged = renameTag(list, 'grail', 'urgente')
+  expect(merged.items[0].tags).toEqual(['urgente'])
+  expect(merged.tagColors).toEqual({})
+  expect(merged.tagEffects).toEqual({ urgente: 'pulse' })
+  expect(tagColor('constructor', {})).toMatch(/^#/)
+})
+
 test('descarta datos hostiles o rotos', () => {
   const list = { version: 1, title: 'x', tiers: [{ id: 's', name: 'S', note: '', color: '#e2523a' }] }
   const good = { ...blankItem('s'), title: 'Dummy', cover: 'https://x.org/a.jpg' }
   expect(parseWishlist({ ...list, items: [good] })!.items).toEqual([good])
   expect(parseWishlist({ ...list, items: [{ ...good, disc: { ...good.disc, labelColor: '#00ff00' } }] })!.items[0].disc.labelColor).toBe('#00ff00')
   expect(parseWishlist({ ...list, items: [{ ...good, kind: 'cd' }] })!.items[0].kind).toBe('cd')
+  expect(parseWishlist({ ...list, items: [{ ...good, disc2: { pattern: 'half', colors: ['#c4232b', 'x'] } }] })!.items[0].disc2).toMatchObject({ pattern: 'half', colors: ['#c4232b'], wear: 0 })
+  const discPhoto = { url: 'https://x.org/d.jpg', x: 0.5, y: 0.5, r: 0.4, whole: true }
+  expect(parseWishlist({ ...list, items: [{ ...good, discPhoto }, { ...good, discPhoto: null }, { ...good, discPhoto: { ...discPhoto, r: 0 } }] })!.items.map((i) => i.discPhoto)).toEqual([discPhoto, null, undefined])
+  expect(parseWishlist({ ...list, items: [{ ...good, discPhoto, drawn: true }, { ...good, drawn: 'no' }] })!.items).toEqual([{ ...good, discPhoto, drawn: true }, good])
   const evil = { ...good, cover: 'javascript:alert(1)', source: { url: 'javascript:alert(1)' }, disc: { pattern: 'x', colors: ['red;}'], wear: 9 }, tierId: 'nope' }
   const [i] = parseWishlist({ ...list, items: [evil, { id: 1 }, null] })!.items
   expect(i).toMatchObject({ cover: null, source: null, disc: { pattern: 'solid', colors: ['#171614'], wear: 1 }, tierId: 's' })

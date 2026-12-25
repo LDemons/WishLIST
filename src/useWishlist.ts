@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { findDiscPhoto } from './discPhoto'
 import { parseWishlist } from './model'
 import type { Wishlist, WishlistItem } from './types'
 
@@ -76,5 +77,23 @@ export function useWishlist() {
 
   const update = (fn: (w: Wishlist) => Wishlist) => setData((d) => d && fn(d))
   const setItems = (fn: (items: WishlistItem[]) => WishlistItem[]) => update((d) => ({ ...d, items: fn(d.items) }))
+
+  // busca de a una las fotos de disco que faltan; las que fallan se reintentan al volver a abrir la página
+  const [skipped, setSkipped] = useState<string[]>([])
+  const keyOf = (i: WishlistItem) => `${i.id} ${i.kind} ${i.source?.url}`
+  const pending = OWNER ? data?.items.find((i) => i.source && i.discPhoto === undefined && !skipped.includes(keyOf(i))) : undefined
+  const key = pending && keyOf(pending)
+  useEffect(() => {
+    if (!pending || !key) return
+    const control = new AbortController()
+    findDiscPhoto(pending, control.signal)
+      .then(async (discPhoto) => {
+        await load() // esta pestaña puede llevar rato atrás: no guardar encima de lo cambiado en otra
+        if (!control.signal.aborted) setItems((all) => all.map((i) => (keyOf(i) === key && i.discPhoto === undefined ? { ...i, discPhoto } : i)))
+      })
+      .catch(() => control.signal.aborted || setSkipped((s) => [...s, key]))
+    return () => control.abort()
+  }, [key])
+
   return { data, failed, unsaved, retry: write, update, setItems }
 }

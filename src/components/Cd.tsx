@@ -1,10 +1,12 @@
 import { memo } from 'react'
 import { inkOn } from '../model'
+import type { DiscPhoto } from '../types'
+import { Photo } from './Photo'
 
 const clip = (s: string) => (s.length > 24 ? `${s.slice(0, 23)}…` : s)
 
 /** La cara impresa de un CD: borde de espejo, impresión, anillo plateado y centro transparente. */
-export const Cd = memo(function Cd({ color, title, artist }: { color: string; title: string; artist: string }) {
+export const Cd = memo(function Cd({ color, title, artist, photo }: { color: string; title: string; artist: string; photo?: DiscPhoto | null }) {
   return (
     <svg className="disc-art" viewBox="0 0 200 200" aria-hidden="true">
       {/* anillos con trazo grueso: el hueco del centro queda vacío de verdad */}
@@ -22,6 +24,7 @@ export const Cd = memo(function Cd({ color, title, artist }: { color: string; ti
         <text x="100" y="42" fontSize="13">{clip(title)}</text>
         <text x="100" y="168" fontSize="10">{clip(artist)}</text>
       </g>
+      {photo && <Photo photo={photo} r={99} hole={12.5} />}
     </svg>
   )
 })

@@ -42,7 +42,11 @@ El esquema completo está en [src/types.ts](src/types.ts).
 
 - **`Wishlist`**: título, `tiers[]` e `items[]`. El orden de cada arreglo es el orden en pantalla, así que reordenar es mover un elemento, sin campo `position` que mantener.
 - **`ItemBase`**: lo común a cualquier categoría (título, año, portada, nivel, etiquetas, notas, estado, fuente). `AlbumItem` le suma lo propio de un disco, y su `kind` (`vinyl` o `cd`) decide qué objeto se dibuja y qué ediciones se buscan. Otra categoría es otro tipo en la unión `WishlistItem`, con su `kind`, su formulario y su objeto visual.
+- **`tagColors`**: el color de cada etiqueta, por nombre. Se cambia con **Editar lista**, igual que el nombre; sin color elegido usa uno automático.
+- **`tagEffects`**: el efecto de cada etiqueta (Brilla, Holográfica o Late), en el mismo lugar. Con `prefers-reduced-motion` queda quieta.
 - **`DiscVariant`**: `pattern` (sólido, mármol, splatter, mitad), 1 a 3 colores, `translucent`, `labelColor` (la galleta) y `wear`. Translúcido va aparte del patrón porque existen splatters y mitades translúcidos.
+- **`disc2`**: el segundo disco de un álbum doble, otro `DiscVariant`. Es opcional: sin él se dibuja uno solo, diga lo que diga el formato.
+- **`discPhoto`**: la foto real del disco y dónde está su círculo. `null` = no hay; ausente = todavía no se busca.
 - **`year` y `pressingYear`**: el primero es del álbum y alimenta el filtro por década; el segundo es de la edición que se busca.
 - **`Source`**: proveedor, id externo, URL, lo que se escribió y fecha. Permite volver a consultar la ficha.
 
@@ -52,7 +56,7 @@ La lista pasa siempre por `parseWishlist` ([src/model.ts](src/model.ts)), que de
 
 **Dirección: brutalismo cálido.** Fondo gris cartón y tinta casi negra. El color lo ponen los objetos: separadores de plástico, discos y stickers. Una sola familia, Archivo variable, que va de condensada (galleta del disco) a expandida (letra del nivel).
 
-**Niveles.** Cada uno es una batea: separador de color, cajón y un borde negro que muestra el disco apuntado. Con muchos discos las fundas se solapan solas.
+**Niveles.** Cada uno es una batea: separador de color, cajón y un borde negro que muestra el disco apuntado. Los discos no se tapan: los que no caben siguen en otra fila, y las filas llenas quedan justificadas.
 
 **Capas de un disco**, de atrás hacia delante:
 
@@ -86,10 +90,27 @@ Acepta texto libre, número de catálogo, código de barras y enlaces de MusicBr
 
 1. Busca el texto literal. Si no hay ediciones en el formato pedido, quita palabras como "vinilo azul splatter" y las usa para sugerir el color y ordenar las ediciones.
 2. Con varias ediciones muestra el selector; con una sola pasa directo al formulario. Después de las ediciones salen los álbumes que MusicBrainz no tiene en ese formato: de esos completa título, año, portada y canciones, y deja en blanco sello, país y catálogo.
-3. Deduce el color del comentario de la edición ("red transparent", "half black/half orange") con reglas, no con IA: es inmediato, gratis y tiene tests.
-4. Si MusicBrainz está ocupado reintenta. Si falla, se guarda con lo escrito.
+3. Un artista se encuentra igual por su nombre original que por el latino (ヨルシカ o Yorushika). Título y canciones quedan como "romaji / inglés" con lo que haya en MusicBrainz; si no hay ninguna versión latina, queda el original.
+4. Deduce el color del comentario de la edición ("red transparent", "half black/half orange") con reglas, no con IA: es inmediato, gratis y tiene tests.
+5. Si MusicBrainz está ocupado reintenta. Si falla, se guarda con lo escrito.
+
+### Foto real del disco
+
+Con `npm run dev` abierto, cada disco que tenga ficha de MusicBrainz y todavía no tenga foto la busca solo, de a uno ([src/discPhoto.ts](src/discPhoto.ts)). Se guarda el enlace, no la imagen.
+
+1. Pide a Cover Art Archive las fotos marcadas como "Medium" de esa edición. Si no hay, prueba con otras ediciones del álbum en el mismo formato.
+2. Ubica el círculo en la foto ([src/circle.ts](src/circle.ts)) para calzarla sobre el dibujo, y descarta las que no son de un disco.
+3. En un CD la foto cubre todo el disco. En un vinilo cubre el disco si se ve entero, o solo la galleta. De otra edición toma solo la galleta, porque el color puede ser distinto.
+4. Sin foto queda el disco dibujado. Al editar un disco se elige entre **Foto real** y **Lo creo yo** (`drawn`): la foto no se borra, así que se puede volver a ella.
+
+### Fotos de Discogs, solo para ti
+
+Al abrir la ficha de un disco sin foto, la busca en Discogs ([src/discogs.ts](src/discogs.ts)) por código de barras o, si no hay, por artista y título. Solo pasa con `npm run dev`: sus [reglas](https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use) no dejan guardar las fotos ni mostrarlas con más de 6 horas, y la página publicada es fija. Ahí se ve el disco dibujado.
+
+Las claves van en `.env.discogs`, que git ignora, con las líneas `DISCOGS_KEY=` y `DISCOGS_SECRET=`. Las usa el servidor local ([vite.config.ts](vite.config.ts)); nunca llegan al navegador. Sin ese archivo todo lo demás funciona igual.
+
+This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.
 
 ### Más adelante, si hace falta
 
 - **Cambiar el estilo**: los colores base, la letra y los tamaños están juntos al inicio de [src/styles.css](src/styles.css); los colores de cada nivel se cambian desde la página.
-- **Discogs**: tiene más prensajes y colores, pero exige un token. Puede vivir en el servidor local, que ya solo usas tú.

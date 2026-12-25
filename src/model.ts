@@ -1,4 +1,4 @@
-import type { DiscPattern, DiscVariant, Kind, Status, Tier, Wishlist, WishlistItem } from './types'
+import type { DiscPattern, DiscPhoto, DiscVariant, Kind, Status, TagEffect, Tier, Wishlist, WishlistItem } from './types'
 
 export const BLACK = '#171614'
 export const PATTERNS: DiscPattern[] = ['solid', 'marble', 'splatter', 'half']
@@ -63,6 +63,15 @@ function parseDisc(v: unknown): DiscVariant {
   }
 }
 
+/** Sin una foto válida queda ausente, para que se vuelva a buscar. */
+function parsePhoto(v: unknown): DiscPhoto | null | undefined {
+  if (v === null) return null
+  const p = obj(v)
+  const url = httpsUrl(p.url)
+  const [x, y, r] = [p.x, p.y, p.r].map((n) => (typeof n === 'number' && n > 0 && n < 2 ? n : null))
+  return url && x && y && r ? { url, x, y, r, whole: p.whole === true } : undefined
+}
+
 function parseItem(v: unknown, tiers: Tier[]): WishlistItem | null {
   const i = obj(v)
   if (!str(i.id) || !str(i.title)) return null
@@ -84,6 +93,9 @@ function parseItem(v: unknown, tiers: Tier[]): WishlistItem | null {
     cover: httpsUrl(i.cover),
     tracklist: list(i.tracklist).map((t) => str(t)).filter(Boolean).slice(0, 80),
     disc: parseDisc(i.disc),
+    disc2: i.disc2 ? parseDisc(i.disc2) : undefined,
+    discPhoto: parsePhoto(i.discPhoto),
+    drawn: i.drawn === true || undefined,
     tierId: tiers.find((t) => t.id === i.tierId)?.id ?? tiers[0].id,
     tags: [...new Set(list(i.tags).map((t) => str(t, 40)).filter(Boolean))].slice(0, 20),
     notes: { why: str(notes.why, 2000), avoid: str(notes.avoid, 2000) },
@@ -106,8 +118,31 @@ export function parseWishlist(v: unknown): Wishlist | null {
     version: 1,
     title: str(w.title, 80),
     sample: w.sample === true,
+    tagColors: Object.fromEntries(Object.entries(obj(w.tagColors)).filter(([, color]) => hex(color))) as Record<string, string>,
+    tagEffects: Object.fromEntries(Object.entries(obj(w.tagEffects)).filter(([, effect]) => TAG_EFFECTS.includes(effect as TagEffect))) as Record<string, TagEffect>,
     tiers,
     items: list(w.items).flatMap((i) => parseItem(i, tiers) ?? []),
+  }
+}
+
+// --- Etiquetas ---
+
+const TAG_COLORS = ['#f0b323', '#ef8fb0', '#7cc4b8', '#e9774f', '#b9c94e']
+export const TAG_EFFECTS: TagEffect[] = ['shine', 'holo', 'pulse']
+export const cleanTag = (s: string) => s.trim().toLowerCase()
+export const tagColor = (tag: string, chosen: Record<string, string>) =>
+  hex(chosen[tag]) ?? TAG_COLORS[[...tag].reduce((n, c) => (n * 7 + c.charCodeAt(0)) >>> 0, 0) % TAG_COLORS.length]
+
+/** Cambia el nombre en todos los discos y conserva color y efecto. Si ya existe una con ese nombre, se juntan y quedan los de esa. */
+export function renameTag(w: Wishlist, from: string, to: string): Wishlist {
+  const { [from]: _, ...others } = w.tagColors ?? {}
+  const { [from]: effect, ...effects } = w.tagEffects ?? {}
+  const exists = w.items.some((i) => i.tags.includes(to))
+  return {
+    ...w,
+    tagColors: exists ? others : { ...others, [to]: tagColor(from, w.tagColors ?? {}) },
+    tagEffects: exists || !effect ? effects : { ...effects, [to]: effect },
+    items: w.items.map((i) => (i.tags.includes(from) ? { ...i, tags: [...new Set(i.tags.map((t) => (t === from ? to : t)))] } : i)),
   }
 }
 
@@ -123,7 +158,7 @@ export interface Filters {
 }
 export const NO_FILTERS: Filters = { text: '', kind: '', tags: [], tierId: '', decade: '', status: 'wanted' }
 
-const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 export const decadeOf = (i: WishlistItem) => (i.year ? String(Math.floor(i.year / 10) * 10) : '')
 
 export function filterItems(items: WishlistItem[], f: Filters) {

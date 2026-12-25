@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useDiscogs } from '../discogs'
 import { defaults, httpsUrl, PATTERNS } from '../model'
 import type { DiscPattern, DiscVariant, Kind, Tier, WishlistItem } from '../types'
 import { Disc, labelColorOf } from './Disc'
@@ -23,20 +24,32 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
   const [open, setOpen] = useState(!initial.title)
   const [tracks, setTracks] = useState(initial.tracklist.join('\n'))
   const set = (patch: Partial<WishlistItem>) => setItem((i) => ({ ...i, ...patch }))
-  const setDisc = (patch: Partial<DiscVariant>) => setItem((i) => ({ ...i, disc: { ...i.disc, ...patch } }))
+  // en un álbum doble los controles editan un disco a la vez
+  const [second, setSecond] = useState(false)
+  const which = second && item.disc2 ? 'disc2' : 'disc'
+  const disc = item[which] ?? item.disc
+  const seed = which === 'disc2' ? `${item.id}2` : item.id
+  const setDisc = (patch: Partial<DiscVariant>) => set({ [which]: { ...disc, ...patch } })
 
   const cd = item.kind === 'cd'
+  // con los datos guardados, para no consultar a Discogs en cada letra que se escribe
+  const discogs = useDiscogs({ ...initial, kind: item.kind, discPhoto: item.discPhoto, drawn: item.drawn })
+  // una foto del disco entero tapa todo lo que se pueda elegir para él
+  const covered = !item.drawn && item.discPhoto?.whole && which === 'disc'
   // lo que sigue como venía de fábrica cambia con el tipo; lo elegido a mano se conserva
   const setKind = (kind: Kind) => {
     const [from, to] = [defaults(item.kind), defaults(kind)]
+    const swap = (d: DiscVariant) => (JSON.stringify(d) === JSON.stringify(from.disc) ? to.disc : d)
     set({
       kind,
-      disc: JSON.stringify(item.disc) === JSON.stringify(from.disc) ? to.disc : item.disc,
+      discPhoto: undefined, // la foto es de un disco del otro tipo
+      disc: swap(item.disc),
+      disc2: item.disc2 && swap(item.disc2),
       format: item.format === from.format ? to.format : item.format,
     })
   }
   const setPattern = (pattern: DiscPattern) => {
-    const { colors } = item.disc
+    const { colors } = disc
     // un patrón de dos colores con uno solo definido no se vería
     setDisc({ pattern, colors: pattern !== 'solid' && colors.length < 2 ? [colors[0], '#f1eee6'] : colors })
   }
@@ -49,6 +62,7 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const t = newTag.trim().toLowerCase()
+    const clean = (d: DiscVariant) => (cd ? { ...defaults('cd').disc, colors: d.colors.slice(0, 1) } : { ...d, colors: d.colors.slice(0, colorCount(d)) })
     onSave({
       ...item,
       title: item.title.trim(),
@@ -56,7 +70,8 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
       cover: item.cover?.trim() || null,
       tags: t && !item.tags.includes(t) ? [...item.tags, t] : item.tags,
       tracklist: tracks.split('\n').map((l) => l.trim()).filter(Boolean),
-      disc: cd ? { ...defaults('cd').disc, colors: item.disc.colors.slice(0, 1) } : { ...item.disc, colors: item.disc.colors.slice(0, colorCount(item.disc)) },
+      disc: clean(item.disc),
+      disc2: item.disc2 && clean(item.disc2),
     })
   }
   const text = (key: 'title' | 'artist' | 'label' | 'catalogNumber' | 'barcode' | 'format' | 'country', name: string, required = false) => (
@@ -69,7 +84,7 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
   return (
     <form className="item-form" onSubmit={submit}>
       <div className="preview">
-        <Record item={item} pulled />
+        <Record item={discogs ? { ...item, discPhoto: discogs.photo } : item} pulled />
         <p><strong>{item.title || 'Sin título'}</strong><span>{item.artist}</span></p>
       </div>
 
@@ -97,28 +112,54 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
 
         <fieldset>
           <legend>Disco</legend>
-          {cd ? (
+          {item.source && (<>
+            <div className="choices" role="group" aria-label="Cómo se ve el disco">
+              {['Foto real', 'Lo creo yo'].map((name, n) => (
+                <label key={name} className="choice"><input type="radio" name="look" checked={!!item.drawn === !!n} onChange={() => set({ drawn: !!n || undefined })} /><span>{name}</span></label>
+              ))}
+            </div>
+            <p className="hint disc-photo" role="status">
+              {item.drawn
+                ? 'Se ve el disco que crees aquí, para ti y en la página publicada.'
+                : item.discPhoto
+                  ? `La foto ${item.discPhoto.whole ? 'cubre todo el disco' : 'va en la galleta; el color del vinilo lo eliges tú'}${item.discPhoto.url.includes(item.source.externalId) ? '' : '. Es de otra edición del álbum'}.`
+                  : discogs
+                    ? <>Esta foto la ves solo tú; en la página publicada se ve el disco que crees aquí. <a href={discogs.page} target="_blank" rel="noreferrer">Data provided by Discogs</a></>
+                    : item.discPhoto === null
+                      ? <>No hay foto de este disco, así que se ve el que crees aquí. <button type="button" className="link" onClick={() => set({ discPhoto: undefined })}>Buscar otra vez al guardar</button></>
+                      : 'La foto se busca sola al guardar.'}
+            </p>
+          </>)}
+          <label className="check double"><input type="checkbox" checked={!!item.disc2} onChange={(e) => { set({ disc2: e.target.checked ? item.disc : undefined }); setSecond(e.target.checked) }} />Doble: dibujar dos discos</label>
+          {item.disc2 && (
+            <div className="choices which" role="group" aria-label="Disco que se edita">
+              {['Disco 1', 'Disco 2'].map((name, n) => (
+                <label key={name} className="choice"><input type="radio" name="which" checked={(which === 'disc2') === !!n} onChange={() => setSecond(!!n)} /><span>{name}</span></label>
+              ))}
+            </div>
+          )}
+          {!covered && (cd ? (
             <div className="disc-options">
-              <label className="swatch"><input type="color" value={item.disc.colors[0]} onChange={(e) => setDisc({ colors: [e.target.value] })} />Color impreso en el CD</label>
+              <label className="swatch"><input type="color" value={disc.colors[0]} onChange={(e) => setDisc({ colors: [e.target.value] })} />Color impreso en el CD</label>
             </div>
           ) : (<>
           <div className="choices patterns">
             {PATTERNS.map((p) => (
               <label key={p} className="choice">
-                <input type="radio" name="pattern" checked={item.disc.pattern === p} onChange={() => setPattern(p)} />
-                <span><Disc disc={{ ...item.disc, pattern: p, wear: 0, colors: p !== 'solid' && item.disc.colors.length < 2 ? [item.disc.colors[0], '#f1eee6'] : item.disc.colors }} title="" artist="" seed={item.id} />{PATTERN_NAMES[p]}</span>
+                <input type="radio" name="pattern" checked={disc.pattern === p} onChange={() => setPattern(p)} />
+                <span><Disc disc={{ ...disc, pattern: p, wear: 0, colors: p !== 'solid' && disc.colors.length < 2 ? [disc.colors[0], '#f1eee6'] : disc.colors }} title="" artist="" seed={seed} />{PATTERN_NAMES[p]}</span>
               </label>
             ))}
           </div>
           <div className="disc-options">
-            {COLOR_NAMES.slice(0, colorCount(item.disc)).map((name, n) => (
-              <label key={name} className="swatch"><input type="color" value={item.disc.colors[n] ?? item.disc.colors.at(-1)} onChange={(e) => setDisc({ colors: Object.assign([...item.disc.colors], { [n]: e.target.value }) })} />{name}</label>
+            {COLOR_NAMES.slice(0, colorCount(disc)).map((name, n) => (
+              <label key={name} className="swatch"><input type="color" value={disc.colors[n] ?? disc.colors.at(-1)} onChange={(e) => setDisc({ colors: Object.assign([...disc.colors], { [n]: e.target.value }) })} />{name}</label>
             ))}
-            <label className="swatch"><input type="color" value={labelColorOf(item.disc, item.id, item.title)} onChange={(e) => setDisc({ labelColor: e.target.value })} />Galleta (centro)</label>
-            <label className="check"><input type="checkbox" checked={item.disc.translucent} onChange={(e) => setDisc({ translucent: e.target.checked })} />Translúcido</label>
-            <label className="wear">Desgaste<input type="range" min={0} max={1} step={0.05} value={item.disc.wear} onChange={(e) => setDisc({ wear: Number(e.target.value) })} /></label>
+            <label className="swatch"><input type="color" value={labelColorOf(disc, seed, item.title)} onChange={(e) => setDisc({ labelColor: e.target.value })} />Galleta (centro)</label>
+            <label className="check"><input type="checkbox" checked={disc.translucent} onChange={(e) => setDisc({ translucent: e.target.checked })} />Translúcido</label>
+            <label className="wear">Desgaste<input type="range" min={0} max={1} step={0.05} value={disc.wear} onChange={(e) => setDisc({ wear: Number(e.target.value) })} /></label>
           </div>
-          </>)}
+          </>))}
         </fieldset>
 
         {/* un campo inválido dentro de un details cerrado bloquearía el envío sin explicación */}

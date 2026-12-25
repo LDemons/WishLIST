@@ -1,6 +1,7 @@
 import { memo, useId } from 'react'
 import { inkOn } from '../model'
-import type { DiscVariant } from '../types'
+import type { DiscPhoto, DiscVariant } from '../types'
+import { Photo } from './Photo'
 
 const LABELS = ['#e8dfc6', '#d8432e', '#f0b323', '#2f7f5f', '#3a62b5']
 
@@ -64,7 +65,7 @@ function Pattern({ disc, seed, id }: { disc: DiscVariant; seed: string; id: stri
   }
 }
 
-export const Disc = memo(function Disc({ disc, title, artist, seed }: { disc: DiscVariant; title: string; artist: string; seed: string }) {
+export const Disc = memo(function Disc({ disc, title, artist, seed, photo }: { disc: DiscVariant; title: string; artist: string; seed: string; photo?: DiscPhoto | null }) {
   const id = useId().replace(/[^\w-]/g, '')
   const rnd = random(seed + title)
   const label = labelColorOf(disc, seed, title)
@@ -105,6 +106,7 @@ export const Disc = memo(function Disc({ disc, title, artist, seed }: { disc: Di
           <text x="100" y="82">{clip(title)}</text>
           <text x="100" y="122">{clip(artist)}</text>
         </g>
+        {photo && <Photo photo={photo} r={photo.whole ? 99 : 33} hole={2.6} />}
       </g>
     </svg>
   )

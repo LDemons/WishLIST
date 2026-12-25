@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { useState, type CSSProperties } from 'react'
+import { useDiscogs } from '../discogs'
 import { inkOn } from '../model'
 import { FADE, FLIGHT } from '../motion'
 import type { Status, Tier, WishlistItem } from '../types'
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function Detail({ item, tier, owner, onClose }: Props) {
+  const discogs = useDiscogs(item)
   const [confirming, setConfirming] = useState(false)
   const pressing = [item.pressingYear, item.country].filter(Boolean).join(', ')
   const facts = [
@@ -28,7 +30,7 @@ export function Detail({ item, tier, owner, onClose }: Props) {
       <motion.div className="stage" style={{ '--tier': tier.color, '--on-tier': inkOn(tier.color) } as CSSProperties} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={FADE}>
         <span className="stage-tier">{tier.name}</span>
       </motion.div>
-      <div className="stage-record"><Record item={item} pulled /></div>
+      <div className="stage-record"><Record item={discogs ? { ...item, discPhoto: discogs.photo } : item} pulled /></div>
       <motion.div className="info" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: FADE }} transition={{ ...FLIGHT, delay: 0.08 }}>
         <h2>{item.title}</h2>
         <p className="artist">{item.artist}</p>
@@ -37,6 +39,7 @@ export function Detail({ item, tier, owner, onClose }: Props) {
         {item.notes.avoid && <div className="note avoid"><h3>Qué evitar</h3><p>{item.notes.avoid}</p></div>}
         <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {item.tracklist.length > 0 && <><h3>Canciones</h3><ol className="tracks">{item.tracklist.map((t, i) => <li key={i}>{t}</li>)}</ol></>}
+        {discogs && <p className="source">{discogs.look && `Disco: ${discogs.look}. `}Foto solo para ti: <a href={discogs.page} target="_blank" rel="noreferrer">Data provided by Discogs</a></p>}
         {item.source && <p className="source"><a href={item.source.url} target="_blank" rel="noreferrer">Ver en MusicBrainz</a></p>}
         {owner && (
           <div className="actions">
