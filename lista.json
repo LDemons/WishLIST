@@ -2,9 +2,13 @@
   "version": 1,
   "title": "Vinilos que busco",
   "sample": false,
-  "tagColors": {},
+  "tagColors": {
+    "favorito": "#b45fec",
+    "grail": "#ffc014"
+  },
   "tagEffects": {
-    "favorito": "shine"
+    "favorito": "holo",
+    "grail": "shine"
   },
   "tiers": [
     {
@@ -453,15 +457,17 @@
         "Hana ni Bourei / Ghost In A Flower"
       ],
       "disc": {
-        "pattern": "solid",
+        "pattern": "marble",
         "colors": [
-          "#0f0f0f"
+          "#0f0f0f",
+          "#8181a7"
         ],
         "translucent": false,
         "labelColor": "#b2b2b9",
         "wear": 0
       },
       "discPhoto": null,
+      "drawn": true,
       "tierId": "s",
       "tags": [],
       "notes": {
