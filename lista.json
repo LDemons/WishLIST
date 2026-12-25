@@ -20,7 +20,7 @@
     {
       "id": "a",
       "name": "A",
-      "note": "Me encataria",
+      "note": "Me encantaría",
       "color": "#f0b323"
     },
     {
@@ -428,116 +428,6 @@
       }
     },
     {
-      "id": "7daebe06-92b9-4e64-aa96-097bf8b8f3cd",
-      "kind": "vinyl",
-      "title": "Tousaku / Plagiarism",
-      "artist": "Yorushika",
-      "year": 2020,
-      "pressingYear": 2025,
-      "country": "Japón",
-      "label": "Polydor Records",
-      "catalogNumber": "UPJH-9098",
-      "barcode": "4988031759837",
-      "format": "2×LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/5f2bc852-a016-46c6-96f0-69cdf0796988/front-500",
-      "tracklist": [
-        "Ongaku Dorobou no Jihaku / Confession Of Plagiarist",
-        "Hirutonbi / Burglar",
-        "Haru Hisagi / Prostitution",
-        "Bakudanma / Bomber Re-Recording",
-        "Seinenki, Akisu / Adolescent, Burglar",
-        "Replicant",
-        "Hanamotase / Flower And Badger Game",
-        "Shu Kaki, Ongaku Dorobou / Middle Age, Plagiarist",
-        "Tousaku / Plagiarism",
-        "Shisouhan / Thoughtcrime",
-        "Toubou / Escape",
-        "Younenki, Omoide no Naka / Childhood, In Memories",
-        "Yakou / Night Journey",
-        "Hana ni Bourei / Ghost In A Flower"
-      ],
-      "disc": {
-        "pattern": "marble",
-        "colors": [
-          "#0f0f0f",
-          "#8181a7"
-        ],
-        "translucent": false,
-        "labelColor": "#b2b2b9",
-        "wear": 0
-      },
-      "discPhoto": null,
-      "drawn": true,
-      "tierId": "s",
-      "tags": [],
-      "notes": {
-        "why": "",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T07:03:11.062Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "d99d9751-6531-41bf-a19c-242527fc495a",
-        "url": "https://musicbrainz.org/release/d99d9751-6531-41bf-a19c-242527fc495a",
-        "query": "ヨルシカ",
-        "fetchedAt": "2026-12-25T07:03:44.184Z"
-      }
-    },
-    {
-      "id": "f4163785-850a-43d0-ab29-ef1eed6cc022",
-      "kind": "cd",
-      "title": "Gentou / Magic Lantern",
-      "artist": "Yorushika",
-      "year": 2023,
-      "pressingYear": 2023,
-      "country": "Japón",
-      "label": "Polydor Records",
-      "catalogNumber": "PROJ-1029",
-      "barcode": "4988031554524",
-      "format": "CD",
-      "cover": "https://coverartarchive.org/release-group/88ee1a12-f362-4737-b7f4-b2f0b079e218/front-500",
-      "tracklist": [
-        "Miyakoochi",
-        "Bremen",
-        "Chinokate",
-        "Tsuki ni Hoeru / Howl at the Moon",
-        "451",
-        "Matasaburou / Matasaburo",
-        "Roujin to Umi / The Old Man and the Sea",
-        "Sayuumou / Left-Right Confusion",
-        "Algernon",
-        "Daiichi Ya / The First Night"
-      ],
-      "disc": {
-        "pattern": "solid",
-        "colors": [
-          "#3c7080"
-        ],
-        "translucent": false,
-        "labelColor": null,
-        "wear": 0
-      },
-      "discPhoto": null,
-      "tierId": "s",
-      "tags": [
-        "grail"
-      ],
-      "notes": {
-        "why": "El disco con el que conocí a Yorushika",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T07:46:46.623Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "b631cf60-6e3a-47f4-aefc-5facc28b3cc3",
-        "url": "https://musicbrainz.org/release/b631cf60-6e3a-47f4-aefc-5facc28b3cc3",
-        "query": "ヨルシカ",
-        "fetchedAt": "2026-12-25T07:49:10.788Z"
-      }
-    },
-    {
       "id": "f9430d86-4fed-48bd-a2f3-eb4b6c15b8df",
       "kind": "cd",
       "title": "Dakara Boku wa Ongaku wo Yameta / That's Why I Gave Up on Music",
@@ -599,6 +489,104 @@
       }
     },
     {
+      "id": "aff16417-6562-4d86-9769-671d7bf8d322",
+      "kind": "cd",
+      "title": "Makeinu ni Encore wa Iranai / A Loser Doesn't Need an Encore",
+      "artist": "Yorushika",
+      "year": 2018,
+      "pressingYear": 2018,
+      "country": "Japón",
+      "label": "U&R records",
+      "catalogNumber": "DUED-1242",
+      "barcode": "4589686426275",
+      "format": "CD",
+      "cover": "https://coverartarchive.org/release-group/612c6e2a-1075-4311-9b2c-621f3535412a/front-500",
+      "tracklist": [
+        "Zense / Past Life",
+        "Makeinu ni Encore wa Iranai / A Loser Doesn't Need an Encore",
+        "Bakudanma / Compulsive Bomber",
+        "Hitchcock",
+        "Rakka / Falling",
+        "Juntoumei Shounen / Semi-Transparent Boy",
+        "Tada Kimi ni Hare / Just a Sunny Day for You",
+        "Toumin / Hibernation",
+        "Natsu, Basutei, Kimi wo Matsu / Summer, Bus Stop, Waiting for You"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#8d6253"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "s",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:41:02.740Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "0cf83ca7-3a35-42f9-a231-a3a57137dfbb",
+        "url": "https://musicbrainz.org/release/0cf83ca7-3a35-42f9-a231-a3a57137dfbb",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:41:15.150Z"
+      }
+    },
+    {
+      "id": "c2358f4e-a471-49f6-bf2d-c42b5bed2155",
+      "kind": "cd",
+      "title": "Natsukusa ga Jama wo Suru / The Summer Grass Is Getting in My Way",
+      "artist": "Yorushika",
+      "year": 2017,
+      "pressingYear": 2017,
+      "country": "Japón",
+      "label": "U&R records",
+      "catalogNumber": "DUED-1223",
+      "barcode": "4589686422857",
+      "format": "CD",
+      "cover": "https://coverartarchive.org/release-group/58d961cc-95ed-47c8-b9b3-5117c08dfa57/front-500",
+      "tracklist": [
+        "Natsu Kage, Piano wo Hiku / Playing Piano in the Shadow of Summer",
+        "Katorea / Cattleya",
+        "Itte. / Say It.",
+        "Ano Natsu ni Sake / Blooming in That Summer",
+        "Hikō / Flying Free",
+        "Kutsu no Hanabi / Fireworks Beneath My Shoes",
+        "Kumo to Yūrei / The Clouds and the Ghost"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#c9ced1"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "s",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:52:13.810Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "46f686ff-2259-4cf8-8ad2-0bb06258d82d",
+        "url": "https://musicbrainz.org/release/46f686ff-2259-4cf8-8ad2-0bb06258d82d",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:52:29.543Z"
+      }
+    },
+    {
       "id": "cc31cd61-a0c9-458c-af1c-d0813a4b4b4c",
       "kind": "cd",
       "title": "Nininshou / Second Person",
@@ -638,6 +626,57 @@
         "url": "https://musicbrainz.org/release-group/3ff84c79-a34a-4378-8d42-6d0f1782a9a8",
         "query": "ヨルシカ",
         "fetchedAt": "2026-12-25T07:51:11.793Z"
+      }
+    },
+    {
+      "id": "f4163785-850a-43d0-ab29-ef1eed6cc022",
+      "kind": "cd",
+      "title": "Gentou / Magic Lantern",
+      "artist": "Yorushika",
+      "year": 2023,
+      "pressingYear": 2023,
+      "country": "Japón",
+      "label": "Polydor Records",
+      "catalogNumber": "PROJ-1029",
+      "barcode": "4988031554524",
+      "format": "CD",
+      "cover": "https://coverartarchive.org/release-group/88ee1a12-f362-4737-b7f4-b2f0b079e218/front-500",
+      "tracklist": [
+        "Miyakoochi",
+        "Bremen",
+        "Chinokate",
+        "Tsuki ni Hoeru / Howl at the Moon",
+        "451",
+        "Matasaburou / Matasaburo",
+        "Roujin to Umi / The Old Man and the Sea",
+        "Sayuumou / Left-Right Confusion",
+        "Algernon",
+        "Daiichi Ya / The First Night"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#3c7080"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "s",
+      "tags": [],
+      "notes": {
+        "why": "El disco con el que conocí a Yorushika",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:46:46.623Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "b631cf60-6e3a-47f4-aefc-5facc28b3cc3",
+        "url": "https://musicbrainz.org/release/b631cf60-6e3a-47f4-aefc-5facc28b3cc3",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:49:10.788Z"
       }
     },
     {
@@ -764,101 +803,283 @@
       }
     },
     {
-      "id": "aff16417-6562-4d86-9769-671d7bf8d322",
-      "kind": "cd",
-      "title": "Makeinu ni Encore wa Iranai / A Loser Doesn't Need an Encore",
-      "artist": "Yorushika",
-      "year": 2018,
-      "pressingYear": 2018,
-      "country": "Japón",
-      "label": "U&R records",
-      "catalogNumber": "DUED-1242",
-      "barcode": "4589686426275",
-      "format": "CD",
-      "cover": "https://coverartarchive.org/release-group/612c6e2a-1075-4311-9b2c-621f3535412a/front-500",
+      "id": "40dfad05-98fa-4379-a332-6f66cd3f4f34",
+      "kind": "vinyl",
+      "title": "AM",
+      "artist": "Arctic Monkeys",
+      "year": 2013,
+      "pressingYear": 2013,
+      "country": "Reino Unido",
+      "label": "Domino",
+      "catalogNumber": "WIGLP317X",
+      "barcode": "887828031733",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/a348ba2f-f8b3-4686-b928-e63d8d94d543/front-500",
       "tracklist": [
-        "Zense / Past Life",
-        "Makeinu ni Encore wa Iranai / A Loser Doesn't Need an Encore",
-        "Bakudanma / Compulsive Bomber",
-        "Hitchcock",
-        "Rakka / Falling",
-        "Juntoumei Shounen / Semi-Transparent Boy",
-        "Tada Kimi ni Hare / Just a Sunny Day for You",
-        "Toumin / Hibernation",
-        "Natsu, Basutei, Kimi wo Matsu / Summer, Bus Stop, Waiting for You"
+        "Do I Wanna Know?",
+        "R U Mine?",
+        "One for the Road",
+        "Arabella",
+        "I Want It All",
+        "No. 1 Party Anthem",
+        "Mad Sounds",
+        "Fireside",
+        "Why'd You Only Call Me When You're High?",
+        "Snap Out of It",
+        "Knee Socks",
+        "I Wanna Be Yours",
+        "2013",
+        "Stop the World"
       ],
       "disc": {
         "pattern": "solid",
         "colors": [
-          "#8d6253"
+          "#171614"
         ],
         "translucent": false,
         "labelColor": null,
         "wear": 0
       },
       "discPhoto": null,
-      "tierId": "s",
+      "tierId": "a",
       "tags": [],
       "notes": {
         "why": "",
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T07:41:02.740Z",
+      "addedAt": "2026-12-25T08:33:40.715Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "0cf83ca7-3a35-42f9-a231-a3a57137dfbb",
-        "url": "https://musicbrainz.org/release/0cf83ca7-3a35-42f9-a231-a3a57137dfbb",
-        "query": "ヨルシカ",
-        "fetchedAt": "2026-12-25T07:41:15.150Z"
+        "externalId": "169957aa-2ca8-42a8-ba02-71bdf3fe26ff",
+        "url": "https://musicbrainz.org/release/169957aa-2ca8-42a8-ba02-71bdf3fe26ff",
+        "query": "am",
+        "fetchedAt": "2026-12-25T08:33:53.129Z"
       }
     },
     {
-      "id": "c2358f4e-a471-49f6-bf2d-c42b5bed2155",
-      "kind": "cd",
-      "title": "Natsukusa ga Jama wo Suru / The Summer Grass Is Getting in My Way",
-      "artist": "Yorushika",
-      "year": 2017,
-      "pressingYear": 2017,
-      "country": "Japón",
-      "label": "U&R records",
-      "catalogNumber": "DUED-1223",
-      "barcode": "4589686422857",
-      "format": "CD",
-      "cover": "https://coverartarchive.org/release-group/58d961cc-95ed-47c8-b9b3-5117c08dfa57/front-500",
+      "id": "2aafadc7-f2d1-45ad-a5b4-a5783bbc4f72",
+      "kind": "vinyl",
+      "title": "Whatever People Say I Am, That’s What I’m Not",
+      "artist": "Arctic Monkeys",
+      "year": 2005,
+      "pressingYear": 2006,
+      "country": "Reino Unido",
+      "label": "Domino",
+      "catalogNumber": "WIGLP162",
+      "barcode": "5034202016212",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/6c9c4985-3628-3070-b956-b538f30c9bea/front-500",
       "tracklist": [
-        "Natsu Kage, Piano wo Hiku / Playing Piano in the Shadow of Summer",
-        "Katorea / Cattleya",
-        "Itte. / Say It.",
-        "Ano Natsu ni Sake / Blooming in That Summer",
-        "Hikō / Flying Free",
-        "Kutsu no Hanabi / Fireworks Beneath My Shoes",
-        "Kumo to Yūrei / The Clouds and the Ghost"
+        "The View From the Afternoon",
+        "I Bet You Look Good on the Dancefloor",
+        "Fake Tales of San Francisco",
+        "Dancing Shoes",
+        "You Probably Couldn’t See for the Lights but You Were Staring Straight at Me",
+        "Still Take You Home",
+        "Riot Van",
+        "Red Light Indicates Doors Are Secured",
+        "Mardy Bum",
+        "Perhaps Vampires Is a Bit Strong But…",
+        "When the Sun Goes Down",
+        "From the Ritz to the Rubble",
+        "A Certain Romance"
       ],
       "disc": {
         "pattern": "solid",
         "colors": [
-          "#c9ced1"
+          "#171614"
         ],
         "translucent": false,
-        "labelColor": null,
+        "labelColor": "#1b3031",
         "wear": 0
       },
-      "discPhoto": null,
-      "tierId": "s",
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/c4acd09c-97c1-3b75-9cdb-6b8d7e90c857/41977684687-500.jpg",
+        "x": 0.49375,
+        "y": 0.49375,
+        "r": 0.4375,
+        "whole": false
+      },
+      "tierId": "a",
       "tags": [],
       "notes": {
         "why": "",
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T07:52:13.810Z",
+      "addedAt": "2026-12-25T08:35:43.941Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "46f686ff-2259-4cf8-8ad2-0bb06258d82d",
-        "url": "https://musicbrainz.org/release/46f686ff-2259-4cf8-8ad2-0bb06258d82d",
-        "query": "ヨルシカ",
-        "fetchedAt": "2026-12-25T07:52:29.543Z"
+        "externalId": "c4acd09c-97c1-3b75-9cdb-6b8d7e90c857",
+        "url": "https://musicbrainz.org/release/c4acd09c-97c1-3b75-9cdb-6b8d7e90c857",
+        "query": "arctic monkeys",
+        "fetchedAt": "2026-12-25T08:35:52.192Z"
+      }
+    },
+    {
+      "id": "10e5f78d-ec7e-47e7-8107-70688568ef72",
+      "kind": "vinyl",
+      "title": "Humbug",
+      "artist": "Arctic Monkeys",
+      "year": 2009,
+      "pressingYear": 2009,
+      "country": "Estados Unidos",
+      "label": "Domino",
+      "catalogNumber": "LP-DNO-237",
+      "barcode": "801390023712",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/23b7e9e9-8820-4a49-b44f-a7a60e0a7e81/front-500",
+      "tracklist": [
+        "My Propeller",
+        "Crying Lightning",
+        "Dangerous Animals",
+        "Secret Door",
+        "Potion Approaching",
+        "Fire and the Thud",
+        "Cornerstone",
+        "Dance Little Liar",
+        "Pretty Visitors",
+        "The Jeweller’s Hands"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#7f2f59",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:34:17.950Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "910755f1-1f9d-37e7-ab34-aa7e395d79ac",
+        "url": "https://musicbrainz.org/release/910755f1-1f9d-37e7-ab34-aa7e395d79ac",
+        "query": "arctic monkeys",
+        "fetchedAt": "2026-12-25T08:34:21.781Z"
+      }
+    },
+    {
+      "id": "692d578b-abf7-4d58-a5a3-74fbfeb4c842",
+      "kind": "vinyl",
+      "title": "The Getaway",
+      "artist": "Red Hot Chili Peppers",
+      "year": 2016,
+      "pressingYear": 2016,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "555239-1",
+      "barcode": "093624920168",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/831f10e3-32e5-4d22-b001-2f3ab1254be0/front-500",
+      "tracklist": [
+        "The Getaway",
+        "Dark Necessities",
+        "We Turn Red",
+        "The Longest Wave",
+        "Goodbye Angels",
+        "Sick Love",
+        "Go Robot",
+        "Feasting on The Flowers",
+        "Detroit",
+        "This Ticonderoga",
+        "Encore",
+        "The Hunter",
+        "Dreams of a Samurai"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#de1717"
+        ],
+        "translucent": false,
+        "labelColor": "#545454",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/a76a7b5c-eed8-43ef-ae04-ba429d531ed4/14313716601-500.jpg",
+        "x": 0.49375,
+        "y": 0.49375,
+        "r": 0.5,
+        "whole": false
+      },
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:28:37.817Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "a76a7b5c-eed8-43ef-ae04-ba429d531ed4",
+        "url": "https://musicbrainz.org/release/a76a7b5c-eed8-43ef-ae04-ba429d531ed4",
+        "query": "the getaway",
+        "fetchedAt": "2026-12-25T08:28:56.895Z"
+      }
+    },
+    {
+      "id": "c9cd0a9b-9385-497c-aeaa-586726d52db9",
+      "kind": "vinyl",
+      "title": "DECIDE",
+      "artist": "Djo",
+      "year": 2022,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56/front-500",
+      "tracklist": [
+        "Runner",
+        "Gloom",
+        "Half Life",
+        "Fool",
+        "On and On",
+        "End of Beginning",
+        "I Want Your Video",
+        "Climax",
+        "Change",
+        "Is That All It Takes",
+        "Go for It",
+        "Figure You Out",
+        "Slither"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:25:56.597Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "de1ae079-0167-4ea4-96c9-a7a109ba1a56",
+        "url": "https://musicbrainz.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56",
+        "query": "DJO",
+        "fetchedAt": "2026-12-25T07:26:00.310Z"
       }
     },
     {
@@ -912,68 +1133,6 @@
         "url": "https://musicbrainz.org/release/be4c38cc-0366-4e09-8d18-4d66b16f7db2",
         "query": "DJO",
         "fetchedAt": "2026-12-25T07:26:49.862Z"
-      }
-    },
-    {
-      "id": "8de938a0-e97a-4056-a61c-d3b83d109574",
-      "kind": "vinyl",
-      "title": "The Black Parade",
-      "artist": "My Chemical Romance",
-      "year": 2006,
-      "pressingYear": 2022,
-      "country": "Canadá",
-      "label": "Reprise Records",
-      "catalogNumber": "093624933595",
-      "barcode": "093624933595",
-      "format": "2×LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/bcba43e7-2f72-3b60-b234-577e77fd2d9e/front-500",
-      "tracklist": [
-        "The End.",
-        "Dead!",
-        "This Is How I Disappear",
-        "The Sharpest Lives",
-        "Welcome to the Black Parade",
-        "I Don’t Love You",
-        "House of Wolves",
-        "Cancer",
-        "Mama",
-        "Sleep",
-        "Teenagers",
-        "Disenchanted",
-        "Famous Last Words",
-        "Blood"
-      ],
-      "disc": {
-        "pattern": "marble",
-        "colors": [
-          "#171614",
-          "#f1eee6"
-        ],
-        "translucent": false,
-        "labelColor": null,
-        "wear": 0
-      },
-      "discPhoto": {
-        "url": "https://coverartarchive.org/release/2502573d-3af1-4914-95cf-80a71927cac0/37158941216-500.jpg",
-        "x": 0.50625,
-        "y": 0.51875,
-        "r": 0.425,
-        "whole": false
-      },
-      "tierId": "a",
-      "tags": [],
-      "notes": {
-        "why": "El mejor álbum sin duda de MCR (No soy emo)",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T07:54:02.271Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "86518faa-53d5-426f-b1da-4fe4ac8954dd",
-        "url": "https://musicbrainz.org/release/86518faa-53d5-426f-b1da-4fe4ac8954dd",
-        "query": "black parade",
-        "fetchedAt": "2026-12-25T07:54:23.710Z"
       }
     },
     {
@@ -1118,32 +1277,218 @@
       }
     },
     {
-      "id": "c9cd0a9b-9385-497c-aeaa-586726d52db9",
+      "id": "7daebe06-92b9-4e64-aa96-097bf8b8f3cd",
       "kind": "vinyl",
-      "title": "DECIDE",
-      "artist": "Djo",
-      "year": 2022,
+      "title": "Tousaku / Plagiarism",
+      "artist": "Yorushika",
+      "year": 2020,
+      "pressingYear": 2025,
+      "country": "Japón",
+      "label": "Polydor Records",
+      "catalogNumber": "UPJH-9098",
+      "barcode": "4988031759837",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/5f2bc852-a016-46c6-96f0-69cdf0796988/front-500",
+      "tracklist": [
+        "Ongaku Dorobou no Jihaku / Confession Of Plagiarist",
+        "Hirutonbi / Burglar",
+        "Haru Hisagi / Prostitution",
+        "Bakudanma / Bomber Re-Recording",
+        "Seinenki, Akisu / Adolescent, Burglar",
+        "Replicant",
+        "Hanamotase / Flower And Badger Game",
+        "Shu Kaki, Ongaku Dorobou / Middle Age, Plagiarist",
+        "Tousaku / Plagiarism",
+        "Shisouhan / Thoughtcrime",
+        "Toubou / Escape",
+        "Younenki, Omoide no Naka / Childhood, In Memories",
+        "Yakou / Night Journey",
+        "Hana ni Bourei / Ghost In A Flower"
+      ],
+      "disc": {
+        "pattern": "marble",
+        "colors": [
+          "#0f0f0f",
+          "#8181a7"
+        ],
+        "translucent": false,
+        "labelColor": "#b2b2b9",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "drawn": true,
+      "tierId": "s",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:03:11.062Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "d99d9751-6531-41bf-a19c-242527fc495a",
+        "url": "https://musicbrainz.org/release/d99d9751-6531-41bf-a19c-242527fc495a",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:03:44.184Z"
+      }
+    },
+    {
+      "id": "95da32c8-9def-419b-9a32-e8449d82218e",
+      "kind": "vinyl",
+      "title": "D o n’ t   L a u g h   I t   O f f",
+      "artist": "Hitsujibungaku",
+      "year": 2025,
       "pressingYear": null,
       "country": "",
       "label": "",
       "catalogNumber": "",
       "barcode": "",
       "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56/front-500",
+      "cover": "https://coverartarchive.org/release/41d6f545-8000-4032-93ab-215c19775ad7/front-500",
       "tracklist": [
+        "Sonotoki",
+        "itoshiihibi",
+        "Feel",
+        "doll",
+        "Koe",
+        "Haru no Arashi",
+        "Ai ni tsuite",
+        "cure",
+        "tears",
         "Runner",
-        "Gloom",
-        "Half Life",
-        "Fool",
-        "On and On",
-        "End of Beginning",
-        "I Want Your Video",
-        "Climax",
-        "Change",
-        "Is That All It Takes",
-        "Go for It",
-        "Figure You Out",
-        "Slither"
+        "Map of the Future 2025",
+        "Burning",
+        "don’t laugh it off anymore",
+        "“Hitsujibungaku US West Coast Tour 2025” Documentary"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#785a7c",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "s",
+      "tags": [
+        "favorito"
+      ],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:20:52.673Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "ad42f340-8ee7-4644-8cbe-55a647e0a3ff",
+        "url": "https://musicbrainz.org/release-group/ad42f340-8ee7-4644-8cbe-55a647e0a3ff",
+        "query": "D o n’ t ‌ ‌ ‌L a u g h ‌ ‌ ‌I t ‌ ‌ ‌O f f",
+        "fetchedAt": "2026-12-25T08:20:56.964Z"
+      }
+    },
+    {
+      "id": "fff03c9f-41db-43d5-8d94-722db6e2295a",
+      "kind": "vinyl",
+      "title": "Californication",
+      "artist": "Red Hot Chili Peppers",
+      "year": 1999,
+      "pressingYear": 2012,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "9 47386-1",
+      "barcode": "0093624738619",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/ca5dfcc3-83fb-3eee-9061-c27296b77b2c/front-500",
+      "tracklist": [
+        "Around the World",
+        "Parallel Universe",
+        "Scar Tissue",
+        "Otherside",
+        "Get on Top",
+        "Californication",
+        "Easily",
+        "Porcelain",
+        "Emit Remmus",
+        "I Like Dirt",
+        "This Velvet Glove",
+        "Savior",
+        "Purple Stain",
+        "Right on Time",
+        "Road Trippin’"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#1a4fcb"
+        ],
+        "translucent": false,
+        "labelColor": "#df3a3a",
+        "wear": 0
+      },
+      "disc2": {
+        "pattern": "solid",
+        "colors": [
+          "#ff0000"
+        ],
+        "translucent": false,
+        "labelColor": "#3a5bdf",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/b5251d00-c9c7-4743-92af-244cf28bc6e4/28059072266-500.jpg",
+        "x": 0.5062893081761006,
+        "y": 0.4968553459119497,
+        "r": 0.49496855345911944,
+        "whole": false
+      },
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:24:23.200Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "b5251d00-c9c7-4743-92af-244cf28bc6e4",
+        "url": "https://musicbrainz.org/release/b5251d00-c9c7-4743-92af-244cf28bc6e4",
+        "query": "californication",
+        "fetchedAt": "2026-12-25T08:25:14.978Z"
+      }
+    },
+    {
+      "id": "bf3c005d-d78d-472a-801c-1d67a5da176a",
+      "kind": "vinyl",
+      "title": "I’m With You",
+      "artist": "Red Hot Chili Peppers",
+      "year": 2011,
+      "pressingYear": 2011,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "528134-1",
+      "barcode": "093624956464",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/c9ffebc3-0e00-4ba7-bef6-980c98d623b6/front-500",
+      "tracklist": [
+        "Monarchy of Roses",
+        "Factory of Faith",
+        "Brendan’s Death Song",
+        "Ethiopia",
+        "Annie Wants a Baby",
+        "Look Around",
+        "The Adventures of Rain Dance Maggie",
+        "Did I Let You Know",
+        "Goodbye Hooray",
+        "Happiness Loves Company",
+        "Police Station",
+        "Even You Brutus?",
+        "Meet Me at the Corner",
+        "Dance, Dance, Dance"
       ],
       "disc": {
         "pattern": "solid",
@@ -1155,20 +1500,190 @@
         "wear": 0
       },
       "discPhoto": null,
-      "tierId": "s",
+      "tierId": "b",
       "tags": [],
       "notes": {
         "why": "",
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T07:25:56.597Z",
+      "addedAt": "2026-12-25T08:27:53.860Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "de1ae079-0167-4ea4-96c9-a7a109ba1a56",
-        "url": "https://musicbrainz.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56",
-        "query": "DJO",
-        "fetchedAt": "2026-12-25T07:26:00.310Z"
+        "externalId": "1913928d-2516-4a0a-8095-9f9e5747fe58",
+        "url": "https://musicbrainz.org/release/1913928d-2516-4a0a-8095-9f9e5747fe58",
+        "query": "i'm with you",
+        "fetchedAt": "2026-12-25T08:28:11.223Z"
+      }
+    },
+    {
+      "id": "97c1fec2-3cc4-4ced-8be4-0ed9974bff53",
+      "kind": "vinyl",
+      "title": "LOOM",
+      "artist": "Imagine Dragons",
+      "year": 2024,
+      "pressingYear": 2024,
+      "country": "Europa",
+      "label": "Interscope Records",
+      "catalogNumber": "00602465590852",
+      "barcode": "602465590852",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/aa61c278-bbe2-4e97-90e7-9b227e0b49d3/front-500",
+      "tracklist": [
+        "Wake Up",
+        "Nice to Meet You",
+        "Eyes Closed",
+        "Take Me to the Beach",
+        "In Your Corner",
+        "Gods Don’t Pray",
+        "Don’t Forget Me",
+        "Kid",
+        "Fire in These Hills"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#2c8a4b"
+        ],
+        "translucent": true,
+        "labelColor": "#df822a",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/f9174cfd-00d8-4d29-895f-641bd4043997/40718657644-500.jpg",
+        "x": 0.5,
+        "y": 0.49375,
+        "r": 0.35,
+        "whole": false
+      },
+      "tierId": "c",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:30:20.876Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "f9174cfd-00d8-4d29-895f-641bd4043997",
+        "url": "https://musicbrainz.org/release/f9174cfd-00d8-4d29-895f-641bd4043997",
+        "query": "loom",
+        "fetchedAt": "2026-12-25T08:30:41.394Z"
+      }
+    },
+    {
+      "id": "8de938a0-e97a-4056-a61c-d3b83d109574",
+      "kind": "vinyl",
+      "title": "The Black Parade",
+      "artist": "My Chemical Romance",
+      "year": 2006,
+      "pressingYear": 2022,
+      "country": "Canadá",
+      "label": "Reprise Records",
+      "catalogNumber": "093624933595",
+      "barcode": "093624933595",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/bcba43e7-2f72-3b60-b234-577e77fd2d9e/front-500",
+      "tracklist": [
+        "The End.",
+        "Dead!",
+        "This Is How I Disappear",
+        "The Sharpest Lives",
+        "Welcome to the Black Parade",
+        "I Don’t Love You",
+        "House of Wolves",
+        "Cancer",
+        "Mama",
+        "Sleep",
+        "Teenagers",
+        "Disenchanted",
+        "Famous Last Words",
+        "Blood"
+      ],
+      "disc": {
+        "pattern": "marble",
+        "colors": [
+          "#171614",
+          "#f1eee6"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/2502573d-3af1-4914-95cf-80a71927cac0/37158941216-500.jpg",
+        "x": 0.50625,
+        "y": 0.51875,
+        "r": 0.425,
+        "whole": false
+      },
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "El mejor álbum sin duda de MCR (No soy emo)",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:54:02.271Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "86518faa-53d5-426f-b1da-4fe4ac8954dd",
+        "url": "https://musicbrainz.org/release/86518faa-53d5-426f-b1da-4fe4ac8954dd",
+        "query": "black parade",
+        "fetchedAt": "2026-12-25T07:54:23.710Z"
+      }
+    },
+    {
+      "id": "40fdfd74-c8bc-4e02-9454-115f29bef47d",
+      "kind": "vinyl",
+      "title": "La velocidad de la luz",
+      "artist": "Los Bunkers",
+      "year": 2013,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/4befb97c-36da-41fe-8aa1-49fb72626ceb/front-500",
+      "tracklist": [
+        "Desperdíciame",
+        "Bailando solo",
+        "Sur",
+        "Si estás pensando mal de mí",
+        "No!",
+        "El día en que dejaste de fingir",
+        "La maldición de mi país",
+        "Dicen",
+        "Sábado",
+        "La estación final",
+        "La velocidad de la luz"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:32:30.327Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "4befb97c-36da-41fe-8aa1-49fb72626ceb",
+        "url": "https://musicbrainz.org/release-group/4befb97c-36da-41fe-8aa1-49fb72626ceb",
+        "query": "la velocidad de la luz",
+        "fetchedAt": "2026-12-25T08:32:33.620Z"
       }
     }
   ]
