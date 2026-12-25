@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "npm run build && vite preview --open",
-    "publicar": "git add lista.json && git commit -m \"Actualiza la lista\" && git push",
+    "publicar": "git add -A && git commit -m \"Actualiza la página\" && git push",
     "test": "vitest run"
   },
   "dependencies": {

@@ -6,7 +6,7 @@ export function Collection({ items, tiers, onOpen }: { items: WishlistItem[]; ti
   return (
     <ul className="collection">
       {tiers.flatMap((tier) => items.filter((i) => i.tierId === tier.id).map((item) => (
-          <li key={item.id}>
+          <li key={item.id} data-kind={item.kind}>
             <Tile item={item} onOpen={() => onOpen(item.id)} />
             <div className="caption">
               <strong>{item.title}</strong>

@@ -90,7 +90,7 @@ export function App() {
           </div>
           {OWNER && (
             <>
-              <button type="button" aria-pressed={editing} onClick={() => { setEditing(!editing); if (!editing) setView('tiers') }}>{editing ? 'Listo' : 'Ordenar'}</button>
+              <button type="button" aria-pressed={editing} onClick={() => { setEditing(!editing); if (!editing) setView('tiers') }}>{editing ? 'Listo' : 'Editar niveles'}</button>
               <button type="button" className="primary" onClick={() => open({ type: 'add' })}>Agregar disco</button>
             </>
           )}
@@ -127,7 +127,7 @@ export function App() {
         </section>
       ) : view === 'tiers' ? (
         <TierBoard
-          tiers={tiers} items={items} hideEmpty={filtering} editing={arranging} say={say}
+          tiers={tiers} items={items} hideEmpty={filtering} movable={OWNER} editing={arranging} say={say}
           onOpen={(id) => open({ type: 'detail', id })} onItems={setItems}
           onTiers={(fn) => update((d) => ({ ...d, tiers: fn(d.tiers) }))} onRemoveTier={removeTier}
         />

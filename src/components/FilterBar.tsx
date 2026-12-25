@@ -1,5 +1,5 @@
 import { decadeOf, NO_FILTERS, type Filters } from '../model'
-import type { Status, Tier, WishlistItem } from '../types'
+import type { Kind, Status, Tier, WishlistItem } from '../types'
 import { Tag } from './Tag'
 
 export function FilterBar({ items, tiers, filters, owner, onChange }: {
@@ -21,6 +21,13 @@ export function FilterBar({ items, tiers, filters, owner, onChange }: {
         <option value="acquired">Conseguidos</option>
         {owner && <option value="archived">Archivados</option>}
       </select>
+      {new Set(items.map((i) => i.kind)).size > 1 && (
+        <select aria-label="Formato" value={filters.kind} onChange={(e) => set({ kind: e.target.value as Kind | '' })}>
+          <option value="">Vinilos y CD</option>
+          <option value="vinyl">Vinilos</option>
+          <option value="cd">CD</option>
+        </select>
+      )}
       <select aria-label="Nivel" value={filters.tierId} onChange={(e) => set({ tierId: e.target.value })}>
         <option value="">Todos los niveles</option>
         {tiers.map((t) => <option key={t.id} value={t.id}>{t.name}{t.note && ` (${t.note})`}</option>)}

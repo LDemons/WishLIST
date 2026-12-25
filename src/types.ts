@@ -1,12 +1,17 @@
 export type DiscPattern = 'solid' | 'marble' | 'splatter' | 'half'
 
-/** Aspecto físico del disco. Negro clásico = solid + #171614. */
+/** Vinilo o CD: cambia el objeto que se dibuja y las ediciones que se buscan. */
+export type Kind = 'vinyl' | 'cd'
+
+/** Aspecto físico del disco. Negro clásico = solid + #171614. De un CD solo se usa colors[0], el color impreso. */
 export interface DiscVariant {
   pattern: DiscPattern
   /** Hex #rrggbb. [0] base, [1] y [2] vetas, gotas o segunda mitad. */
   colors: string[]
   /** Aparte del patrón: existen splatters y mitades translúcidos. */
   translucent: boolean
+  /** Color de la galleta, la etiqueta del centro. null = uno automático. */
+  labelColor: string | null
   /** 0 = nuevo, 1 = muy gastado (ringwear en la funda, marcas en el disco). */
   wear: number
 }
@@ -38,8 +43,8 @@ interface ItemBase {
   source: Source | null
 }
 
-export interface VinylItem extends ItemBase {
-  kind: 'vinyl'
+export interface AlbumItem extends ItemBase {
+  kind: Kind
   artist: string
   /** Año de esta edición concreta. */
   pressingYear: number | null
@@ -52,8 +57,8 @@ export interface VinylItem extends ItemBase {
   disc: DiscVariant
 }
 
-/** Una categoría nueva se agrega aquí: `VinylItem | BookItem`. */
-export type WishlistItem = VinylItem
+/** Una categoría nueva se agrega aquí: `AlbumItem | BookItem`. */
+export type WishlistItem = AlbumItem
 
 export interface Tier {
   id: string

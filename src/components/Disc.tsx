@@ -16,6 +16,10 @@ function random(seed: string) {
   }
 }
 
+/** El color elegido o, si no hay, uno fijo para cada disco. */
+export const labelColorOf = (disc: DiscVariant, seed: string, title: string) =>
+  disc.labelColor ?? LABELS[Math.floor(random(seed + title)() * LABELS.length)]
+
 const clip = (s: string) => (s.length > 20 ? `${s.slice(0, 19)}…` : s)
 
 /** Vetas: ruido fractal con umbral, teñido de un color. */
@@ -63,7 +67,7 @@ function Pattern({ disc, seed, id }: { disc: DiscVariant; seed: string; id: stri
 export const Disc = memo(function Disc({ disc, title, artist, seed }: { disc: DiscVariant; title: string; artist: string; seed: string }) {
   const id = useId().replace(/[^\w-]/g, '')
   const rnd = random(seed + title)
-  const label = LABELS[Math.floor(rnd() * LABELS.length)]
+  const label = labelColorOf(disc, seed, title)
   const url = (name: string) => `url(#${id}${name})`
   const scuffs = Math.round(disc.wear * 14)
   return (

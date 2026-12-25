@@ -1,12 +1,19 @@
-import type { DiscPattern, DiscVariant, Status, Tier, Wishlist, WishlistItem } from './types'
+import type { DiscPattern, DiscVariant, Kind, Status, Tier, Wishlist, WishlistItem } from './types'
 
 export const BLACK = '#171614'
 export const PATTERNS: DiscPattern[] = ['solid', 'marble', 'splatter', 'half']
+const KINDS: Kind[] = ['vinyl', 'cd']
 const STATUSES: Status[] = ['wanted', 'acquired', 'archived']
 
-export const blankItem = (tierId: string): WishlistItem => ({
+/** El disco y el formato con que empieza cada tipo: vinilo negro o CD plateado. */
+export const defaults = (kind: Kind): { disc: DiscVariant; format: string } => ({
+  disc: { pattern: 'solid', colors: [kind === 'cd' ? '#c9ced1' : BLACK], translucent: false, labelColor: null, wear: 0 },
+  format: kind === 'cd' ? 'CD' : 'LP 12"',
+})
+
+export const blankItem = (tierId: string, kind: Kind = 'vinyl'): WishlistItem => ({
   id: crypto.randomUUID(),
-  kind: 'vinyl',
+  kind,
   title: '',
   artist: '',
   year: null,
@@ -15,10 +22,9 @@ export const blankItem = (tierId: string): WishlistItem => ({
   label: '',
   catalogNumber: '',
   barcode: '',
-  format: 'LP 12"',
+  ...defaults(kind),
   cover: null,
   tracklist: [],
-  disc: { pattern: 'solid', colors: [BLACK], translucent: false, wear: 0 },
   tierId,
   tags: [],
   notes: { why: '', avoid: '' },
@@ -52,6 +58,7 @@ function parseDisc(v: unknown): DiscVariant {
     pattern: oneOf(d.pattern, PATTERNS),
     colors: colors.length ? colors : [BLACK],
     translucent: d.translucent === true,
+    labelColor: hex(d.labelColor),
     wear: typeof d.wear === 'number' ? Math.min(1, Math.max(0, d.wear)) : 0,
   }
 }
@@ -64,7 +71,7 @@ function parseItem(v: unknown, tiers: Tier[]): WishlistItem | null {
   const url = httpsUrl(source.url)
   return {
     id: str(i.id),
-    kind: 'vinyl',
+    kind: oneOf(i.kind, KINDS),
     title: str(i.title),
     artist: str(i.artist),
     year: year(i.year),
@@ -108,12 +115,13 @@ export function parseWishlist(v: unknown): Wishlist | null {
 
 export interface Filters {
   text: string
+  kind: Kind | ''
   tags: string[]
   tierId: string
   decade: string
   status: Status
 }
-export const NO_FILTERS: Filters = { text: '', tags: [], tierId: '', decade: '', status: 'wanted' }
+export const NO_FILTERS: Filters = { text: '', kind: '', tags: [], tierId: '', decade: '', status: 'wanted' }
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 export const decadeOf = (i: WishlistItem) => (i.year ? String(Math.floor(i.year / 10) * 10) : '')
@@ -124,6 +132,7 @@ export function filterItems(items: WishlistItem[], f: Filters) {
     const haystack = fold([i.title, i.artist, i.label, i.catalogNumber, i.barcode, ...i.tags].join(' '))
     return (
       i.status === f.status &&
+      (!f.kind || i.kind === f.kind) &&
       (!f.tierId || i.tierId === f.tierId) &&
       (!f.decade || decadeOf(i) === f.decade) &&
       f.tags.every((t) => i.tags.includes(t)) &&

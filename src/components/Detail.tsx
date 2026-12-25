@@ -37,7 +37,7 @@ export function Detail({ item, tier, owner, onClose }: Props) {
         {item.notes.avoid && <div className="note avoid"><h3>Qué evitar</h3><p>{item.notes.avoid}</p></div>}
         <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {item.tracklist.length > 0 && <><h3>Canciones</h3><ol className="tracks">{item.tracklist.map((t, i) => <li key={i}>{t}</li>)}</ol></>}
-        {item.source && <p className="source"><a href={item.source.url} target="_blank" rel="noreferrer">Ver esta edición en MusicBrainz</a></p>}
+        {item.source && <p className="source"><a href={item.source.url} target="_blank" rel="noreferrer">Ver en MusicBrainz</a></p>}
         {owner && (
           <div className="actions">
             <button type="button" className="primary" onClick={() => owner.onStatus(item.status === 'wanted' ? 'acquired' : 'wanted')}>{item.status === 'wanted' ? 'Ya lo conseguí' : 'Volver a buscarlo'}</button>

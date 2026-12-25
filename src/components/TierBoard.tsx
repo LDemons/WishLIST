@@ -10,6 +10,9 @@ interface Props {
   items: WishlistItem[]
   /** Con filtros activos no se muestran bateas vacías. */
   hideEmpty: boolean
+  /** Los discos se arrastran. */
+  movable: boolean
+  /** Además se editan los niveles. */
   editing: boolean
   onOpen: (id: string) => void
   onItems: (fn: (items: WishlistItem[]) => WishlistItem[]) => void
@@ -22,11 +25,12 @@ interface Drop { tierId: string; beforeId: string | null }
 
 const plural = (n: number) => (n === 1 ? '1 disco' : `${n} discos`)
 
-export function TierBoard({ tiers, items, hideEmpty, editing, onOpen, onItems, onTiers, onRemoveTier, say }: Props) {
+export function TierBoard({ tiers, items, hideEmpty, movable, editing, onOpen, onItems, onTiers, onRemoveTier, say }: Props) {
   const [drop, setDrop] = useState<Drop | null>(null)
   const [held, setHeld] = useState<string | null>(null)
   const [pointed, setPointed] = useState<string | null>(null)
   const dragged = useRef(false)
+  const pointer = useRef<{ x: number; y: number } | null>(null)
   const nudged = useRef<string | null>(null)
   const byTier = (id: string) => items.filter((i) => i.tierId === id)
 
@@ -41,6 +45,23 @@ export function TierBoard({ tiers, items, hideEmpty, editing, onOpen, onItems, o
     })
     return { tierId, beforeId: next?.dataset.slot ?? null }
   }
+
+  // con un disco en la mano, la página avanza sola al acercarse al borde
+  useEffect(() => {
+    if (!held) return
+    let frame = requestAnimationFrame(function step() {
+      if (!pointer.current) return // ya se soltó
+      const { x, y } = pointer.current
+      const edge = 90
+      const by = y < edge ? y - edge : y > innerHeight - edge ? y - innerHeight + edge : 0
+      if (by) {
+        window.scrollBy(0, by / 6)
+        setDrop(findDrop(x, y, held))
+      }
+      frame = requestAnimationFrame(step)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [held])
 
   const place = (id: string, tierId: string, beforeId: string | null) => {
     const item = items.find((i) => i.id === id)!
@@ -79,8 +100,8 @@ export function TierBoard({ tiers, items, hideEmpty, editing, onOpen, onItems, o
   })
 
   return (
-    <div className={editing ? 'board editing' : 'board'}>
-      {editing && <p id="ayuda-orden" className="hint">Arrastra los discos para ordenarlos. Con teclado: enfoca uno y usa las flechas.</p>}
+    <div className={['board', movable && 'movable', editing && 'editing'].filter(Boolean).join(' ')}>
+      {movable && <p id="ayuda-orden" className="hint">Arrastra los discos para ordenarlos. Con teclado: enfoca uno y usa las flechas.</p>}
       {tiers.map((tier, n) => {
         const row = byTier(tier.id)
         if (!row.length && hideEmpty && !editing) return null
@@ -108,15 +129,16 @@ export function TierBoard({ tiers, items, hideEmpty, editing, onOpen, onItems, o
             </header>
             <ul className="crate">
               {row.map((item) => (
-                <li key={item.id} data-slot={item.id} data-before={(drop?.beforeId === item.id && held !== item.id) || undefined} onPointerEnter={() => setPointed(item.id)} onPointerLeave={() => setPointed(null)} onFocus={() => setPointed(item.id)} onBlur={() => setPointed(null)}>
+                <li key={item.id} data-kind={item.kind} data-slot={item.id} data-held={held === item.id || undefined} data-before={(drop?.beforeId === item.id && held !== item.id) || undefined} onPointerEnter={() => setPointed(item.id)} onPointerLeave={() => setPointed(null)} onFocus={() => setPointed(item.id)} onBlur={() => setPointed(null)}>
                   <motion.div
-                    drag={editing}
+                    drag={movable}
                     dragSnapToOrigin
                     dragMomentum={false}
                     whileDrag={{ scale: 1.08, zIndex: 20 }}
-                    onDragStart={() => { dragged.current = true; setHeld(item.id) }}
-                    onDrag={(e) => { const p = e as PointerEvent; setDrop(findDrop(p.clientX, p.clientY, item.id)) }}
+                    onDragStart={(e) => { const p = e as PointerEvent; dragged.current = true; pointer.current = { x: p.clientX, y: p.clientY }; setHeld(item.id) }}
+                    onDrag={(e) => { const p = e as PointerEvent; pointer.current = { x: p.clientX, y: p.clientY }; setDrop(findDrop(p.clientX, p.clientY, item.id)) }}
                     onDragEnd={(e) => {
+                      pointer.current = null
                       const p = e as PointerEvent
                       const to = findDrop(p.clientX, p.clientY, item.id)
                       if (to) place(item.id, to.tierId, to.beforeId)
@@ -125,12 +147,12 @@ export function TierBoard({ tiers, items, hideEmpty, editing, onOpen, onItems, o
                       setTimeout(() => (dragged.current = false)) // el click que sigue al soltar no abre la ficha
                     }}
                   >
-                    <Tile item={item} onOpen={() => !dragged.current && onOpen(item.id)} onKeyDown={editing ? (e) => nudge(e, item) : undefined} />
+                    <Tile item={item} onOpen={() => !dragged.current && onOpen(item.id)} onKeyDown={movable ? (e) => nudge(e, item) : undefined} />
                   </motion.div>
                 </li>
               ))}
               {drop?.tierId === tier.id && !drop.beforeId && <li className="drop-end" aria-hidden="true" />}
-              {!row.length && <li className="crate-empty">{editing ? 'Suelta aquí un disco' : 'Batea vacía'}</li>}
+              {!row.length && <li className="crate-empty">{movable ? 'Suelta aquí un disco' : 'Batea vacía'}</li>}
             </ul>
             <p className="lip" aria-hidden="true">{shown ? <><strong>{shown.title}</strong> {shown.artist}</> : plural(row.length)}</p>
           </section>

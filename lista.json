@@ -30,30 +30,205 @@
   ],
   "items": [
     {
-      "id": "ejemplo-1",
+      "id": "4fde741b-2dda-4fa4-97cd-fda549f559f0",
       "kind": "vinyl",
-      "title": "Rumours",
-      "artist": "Fleetwood Mac",
-      "year": 1977,
-      "pressingYear": 1977,
+      "title": "Smoke + Mirrors",
+      "artist": "Imagine Dragons",
+      "year": 2015,
+      "pressingYear": 2015,
       "country": "Estados Unidos",
-      "label": "Warner Bros. Records",
-      "catalogNumber": "BSK 3010",
-      "barcode": "",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6/front-500",
+      "label": "Interscope Records",
+      "catalogNumber": "B0022676-01",
+      "barcode": "602547198518",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/a186ae54-41a1-4b46-861c-c0d80c154556/front-500",
       "tracklist": [
-        "Second Hand News",
-        "Dreams",
-        "Never Going Back Again",
-        "Don’t Stop",
-        "Go Your Own Way",
-        "Songbird",
-        "The Chain",
-        "You Make Loving Fun",
-        "I Don’t Want to Know",
-        "Oh Daddy",
-        "Gold Dust Woman"
+        "Shots",
+        "Gold",
+        "Smoke and Mirrors",
+        "I’m So Sorry",
+        "I Bet My Life",
+        "Polaroid",
+        "Friction",
+        "It Comes Back to You",
+        "Dream",
+        "Trouble",
+        "Summer",
+        "Hopeless Opus",
+        "The Fall",
+        "Warriors",
+        "Battle Cry",
+        "Monster",
+        "Who We Are"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#e3ae45"
+        ],
+        "translucent": false,
+        "labelColor": "#1d1b1b",
+        "wear": 0
+      },
+      "tierId": "s",
+      "tags": [
+        "favorito"
+      ],
+      "notes": {
+        "why": "Mi Disco Favorito de Imagine Dragons",
+        "avoid": "Hay muchas versiones de este álbum, si es el más cheto no me quejo :p"
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T06:59:57.155Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "10c6a8dc-9c98-4af8-bf55-9d5fbaf31fb4",
+        "url": "https://musicbrainz.org/release/10c6a8dc-9c98-4af8-bf55-9d5fbaf31fb4",
+        "query": "imagine dragons",
+        "fetchedAt": "2026-12-25T07:00:14.947Z"
+      }
+    },
+    {
+      "id": "c49126f1-4711-4d83-bbd1-2116eb0cd1b1",
+      "kind": "vinyl",
+      "title": "Night Visions",
+      "artist": "Imagine Dragons",
+      "year": 2012,
+      "pressingYear": 2022,
+      "country": "Europa",
+      "label": "Interscope Records",
+      "catalogNumber": "B0035924-01",
+      "barcode": "602445924752",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/caef5f01-8568-4573-8458-c9e99ff7c734/front-500",
+      "tracklist": [
+        "Radioactive",
+        "Tiptoe",
+        "It’s Time",
+        "Demons",
+        "On Top of the World",
+        "Amsterdam",
+        "Hear Me",
+        "Every Night",
+        "Bleeding Out",
+        "Underdog",
+        "Nothing Left to Say / Rocks",
+        "Cha‐Ching (Till We Grow Older)",
+        "Working Man",
+        "My Fault",
+        "Round and Round",
+        "The River",
+        "America",
+        "Selene",
+        "Fallen",
+        "Cover Up",
+        "Love of Mine (demo)",
+        "Bubble (demo)"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#dce6e8"
+        ],
+        "translucent": true,
+        "labelColor": null,
+        "wear": 0
+      },
+      "tierId": "s",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T06:58:32.991Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "c5a5a13e-0d47-40f6-9e17-04a9c5455038",
+        "url": "https://musicbrainz.org/release/c5a5a13e-0d47-40f6-9e17-04a9c5455038",
+        "query": "Imagine dragons",
+        "fetchedAt": "2026-12-25T06:59:02.598Z"
+      }
+    },
+    {
+      "id": "7daebe06-92b9-4e64-aa96-097bf8b8f3cd",
+      "kind": "vinyl",
+      "title": "Tousaku / Plagiarism",
+      "artist": "Yorushika",
+      "year": 2020,
+      "pressingYear": 2025,
+      "country": "Japón",
+      "label": "Polydor Records",
+      "catalogNumber": "UPJH-9098",
+      "barcode": "4988031759837",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/5f2bc852-a016-46c6-96f0-69cdf0796988/front-500",
+      "tracklist": [
+        "音楽泥棒の自白",
+        "昼鳶",
+        "春ひさぎ",
+        "爆弾魔 (Re-Recording)",
+        "青年期、空き巣",
+        "レプリカント",
+        "花人局",
+        "朱夏期、音楽泥棒",
+        "盗作",
+        "思想犯",
+        "逃亡",
+        "幼年期、思い出の中",
+        "夜行",
+        "花に亡霊"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#0f0f0f"
+        ],
+        "translucent": false,
+        "labelColor": "#b2b2b9",
+        "wear": 0
+      },
+      "tierId": "s",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:03:11.062Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "d99d9751-6531-41bf-a19c-242527fc495a",
+        "url": "https://musicbrainz.org/release/d99d9751-6531-41bf-a19c-242527fc495a",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:03:44.184Z"
+      }
+    },
+    {
+      "id": "0834698a-8dc2-43d4-be25-ff5c12603bc4",
+      "kind": "vinyl",
+      "title": "Evolve",
+      "artist": "Imagine Dragons",
+      "year": 2017,
+      "pressingYear": 2017,
+      "country": "Estados Unidos",
+      "label": "Interscope Records",
+      "catalogNumber": "B0026907-01",
+      "barcode": "602557691733",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/8341c952-694d-4866-870e-df48c9e10f17/front-500",
+      "tracklist": [
+        "I Don’t Know Why",
+        "Whatever It Takes",
+        "Believer",
+        "Walking the Wire",
+        "Rise Up",
+        "I’ll Make It Up to You",
+        "Yesterday",
+        "Mouth of the River",
+        "Thunder",
+        "Start Over",
+        "Dancing in the Dark"
       ],
       "disc": {
         "pattern": "solid",
@@ -61,288 +236,131 @@
           "#171614"
         ],
         "translucent": false,
-        "wear": 0.7
-      },
-      "tierId": "s",
-      "tags": [
-        "grail"
-      ],
-      "notes": {
-        "why": "Suena en todas las mudanzas de mi vida. Quiero la copia de época, con su desgaste incluido.",
-        "avoid": "Copias con el lomo abierto o la funda reparada con cinta."
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T00:00:00.000Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "081ea37e-db59-4332-8cd2-ad020cb93af6",
-        "url": "https://musicbrainz.org/release/081ea37e-db59-4332-8cd2-ad020cb93af6",
-        "query": "Fleetwood Mac Rumours",
-        "fetchedAt": "2026-12-25T00:00:00.000Z"
-      }
-    },
-    {
-      "id": "ejemplo-2",
-      "kind": "vinyl",
-      "title": "To Pimp a Butterfly",
-      "artist": "Kendrick Lamar",
-      "year": 2015,
-      "pressingYear": 2015,
-      "country": "Australia",
-      "label": "",
-      "catalogNumber": "AFTMB002295802LP",
-      "barcode": "",
-      "format": "2×LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/d9103c72-3807-4378-9ce7-b6f3e8fdd547/front-500",
-      "tracklist": [
-        "Wesley’s Theory",
-        "For Free? (interlude)",
-        "King Kunta",
-        "Institutionalized",
-        "These Walls",
-        "u",
-        "For Sale? (interlude)",
-        "Momma",
-        "Hood Politics",
-        "How Much a Dollar Cost",
-        "Complexion (A Zulu Love)",
-        "The Blacker the Berry",
-        "i",
-        "Alright",
-        "You Ain’t Gotta Lie (Momma Said)",
-        "Mortal Man"
-      ],
-      "disc": {
-        "pattern": "marble",
-        "colors": [
-          "#ef8fb0",
-          "#f1eee6"
-        ],
-        "translucent": false,
+        "labelColor": "#ffffff",
         "wear": 0
       },
-      "tierId": "s",
-      "tags": [
-        "edición limitada",
-        "grail"
-      ],
+      "tierId": "a",
+      "tags": [],
       "notes": {
-        "why": "Para escucharlo entero, de una sentada y con la letra en la mano.",
+        "why": "",
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T00:00:00.000Z",
+      "addedAt": "2026-12-25T07:11:05.852Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "26efcf67-8ff3-4356-b37f-f1088950ba9c",
-        "url": "https://musicbrainz.org/release/26efcf67-8ff3-4356-b37f-f1088950ba9c",
-        "query": "Kendrick Lamar To Pimp a Butterfly",
-        "fetchedAt": "2026-12-25T00:00:00.000Z"
+        "externalId": "b21fbfc4-5425-4502-bbd3-31f2e8233687",
+        "url": "https://musicbrainz.org/release/b21fbfc4-5425-4502-bbd3-31f2e8233687",
+        "query": "imagine dragons",
+        "fetchedAt": "2026-12-25T07:11:15.017Z"
       }
     },
     {
-      "id": "ejemplo-3",
-      "kind": "vinyl",
-      "title": "Souvlaki",
-      "artist": "Slowdive",
-      "year": 1993,
-      "pressingYear": 2020,
-      "country": "Países Bajos",
-      "label": "Music on Vinyl",
-      "catalogNumber": "MOVLP202",
-      "barcode": "8719262017290",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/46482030-ef12-319c-9c5a-5d04c39d574b/front-500",
+      "id": "f9430d86-4fed-48bd-a2f3-eb4b6c15b8df",
+      "kind": "cd",
+      "title": "That's Why I Gave Up on Music",
+      "artist": "Yorushika",
+      "year": 2019,
+      "pressingYear": 2019,
+      "country": "Japón",
+      "label": "U&R records",
+      "catalogNumber": "DUED-1267",
+      "barcode": "4589686432184",
+      "format": "CD",
+      "cover": "https://coverartarchive.org/release-group/ff5cc185-fd38-4d98-a06b-695688584c5c/front-500",
       "tracklist": [
-        "Alison",
-        "Machine Gun",
-        "40 Days",
-        "Sing",
-        "Here She Comes",
-        "Souvlaki Space Station",
-        "When the Sun Hits",
-        "Altogether",
-        "Melon Yellow",
-        "Dagger"
+        "8/31",
+        "藍二乗",
+        "八月、某、月明かり",
+        "詩書きとコーヒー",
+        "7/13",
+        "踊ろうぜ",
+        "六月は雨上がりの街を書く",
+        "五月は花緑青の窓辺から",
+        "夜紛い",
+        "5/6",
+        "パレード",
+        "エルマ",
+        "4/10",
+        "だから僕は音楽を辞めた"
       ],
       "disc": {
         "pattern": "solid",
         "colors": [
-          "#c4232b"
-        ],
-        "translucent": true,
-        "wear": 0
-      },
-      "tierId": "a",
-      "tags": [
-        "urgente"
-      ],
-      "notes": {
-        "why": "When the Sun Hits en rojo translúcido, a contraluz.",
-        "avoid": "La negra estándar: esta la quiero solo por el color."
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T00:00:00.000Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "29ee2675-b3cc-494c-b566-c7f3fac032ae",
-        "url": "https://musicbrainz.org/release/29ee2675-b3cc-494c-b566-c7f3fac032ae",
-        "query": "Slowdive Souvlaki",
-        "fetchedAt": "2026-12-25T00:00:00.000Z"
-      }
-    },
-    {
-      "id": "ejemplo-4",
-      "kind": "vinyl",
-      "title": "Nevermind",
-      "artist": "Nirvana",
-      "year": 1991,
-      "pressingYear": null,
-      "country": "",
-      "label": "Rough Trade",
-      "catalogNumber": "8853579RT50",
-      "barcode": "",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-500",
-      "tracklist": [
-        "Smells Like Teen Spirit",
-        "In Bloom",
-        "Come as You Are",
-        "Breed",
-        "Lithium",
-        "Polly",
-        "Territorial Pissings",
-        "Drain You",
-        "Lounge Act",
-        "Stay Away",
-        "On a Plain",
-        "Something in the Way"
-      ],
-      "disc": {
-        "pattern": "splatter",
-        "colors": [
-          "#dce6e8",
-          "#2456b0"
+          "#ac5f39"
         ],
         "translucent": false,
+        "labelColor": null,
         "wear": 0
       },
-      "tierId": "a",
-      "tags": [
-        "edición limitada"
-      ],
+      "tierId": "s",
+      "tags": [],
       "notes": {
-        "why": "El azul de la portada, salpicado por todo el disco.",
+        "why": "",
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T00:00:00.000Z",
+      "addedAt": "2026-12-25T07:15:02.757Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "9cb6b683-13b2-4931-8a68-1c187e8c5a0a",
-        "url": "https://musicbrainz.org/release/9cb6b683-13b2-4931-8a68-1c187e8c5a0a",
-        "query": "Nirvana Nevermind",
-        "fetchedAt": "2026-12-25T00:00:00.000Z"
+        "externalId": "a07dd119-8992-49fa-8ebd-fe40b273fa84",
+        "url": "https://musicbrainz.org/release/a07dd119-8992-49fa-8ebd-fe40b273fa84",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:15:09.124Z"
       }
     },
     {
-      "id": "ejemplo-5",
-      "kind": "vinyl",
-      "title": "Space Invader",
-      "artist": "Ace Frehley",
-      "year": 2014,
-      "pressingYear": 2023,
-      "country": "Estados Unidos",
-      "label": "MNRK Heavy",
-      "catalogNumber": "MNK-LP-46919",
-      "barcode": "634164691912",
-      "format": "2×LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/6052ba3d-ed38-4621-b70c-4c92b64225a3/front-500",
-      "tracklist": [
-        "Space Invader",
-        "Gimme a Feelin’ (radio edit)",
-        "I Wanna Hold You",
-        "Change",
-        "Toys",
-        "Immortal Pleasures",
-        "Inside the Vortex",
-        "What Every Girl Wants",
-        "Past the Milky Way",
-        "Reckless",
-        "The Joker",
-        "Starship"
-      ],
-      "disc": {
-        "pattern": "half",
-        "colors": [
-          "#171614",
-          "#ec6d1e"
-        ],
-        "translucent": false,
-        "wear": 0
-      },
-      "tierId": "b",
-      "tags": [
-        "para regalar"
-      ],
-      "notes": {
-        "why": "Para mi hermano, que tiene el póster desde siempre.",
-        "avoid": "La edición mitad transparente, mitad azul."
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T00:00:00.000Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "65ad0fa0-d6a7-40f1-b766-51bd1f8a63cb",
-        "url": "https://musicbrainz.org/release/65ad0fa0-d6a7-40f1-b766-51bd1f8a63cb",
-        "query": "Ace Frehley Space Invader",
-        "fetchedAt": "2026-12-25T00:00:00.000Z"
-      }
-    },
-    {
-      "id": "ejemplo-6",
-      "kind": "vinyl",
-      "title": "Animals",
-      "artist": "Pink Floyd",
-      "year": 1977,
-      "pressingYear": 1977,
-      "country": "Alemania",
-      "label": "Harvest",
-      "catalogNumber": "1C 064-98 434",
-      "barcode": "",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/20c77fb4-1c9f-33c8-9d7e-c4977f11e847/front-500",
-      "tracklist": [
-        "Pigs on the Wing, Part 1",
-        "Dogs",
-        "Pigs (Three Different Ones)",
-        "Sheep",
-        "Pigs on the Wing, Part 2"
-      ],
+      "id": "22c60fa3-4a2c-4d7b-8924-2314e99b1cd1",
+      "kind": "cd",
+      "title": "Elma",
+      "artist": "Yorushika",
+      "year": 2019,
+      "pressingYear": 2019,
+      "country": "Japón",
+      "label": "UNIVERSAL J",
+      "catalogNumber": "UPCH-2191",
+      "barcode": "4988031340073",
       "disc": {
         "pattern": "solid",
         "colors": [
-          "#ef8fb0"
+          "#6ec471"
         ],
         "translucent": false,
-        "wear": 0.35
+        "labelColor": null,
+        "wear": 0
       },
-      "tierId": "c",
-      "tags": [
-        "edición limitada"
+      "format": "CD",
+      "cover": "https://coverartarchive.org/release-group/58d7e065-9069-4c0b-be8b-6dc55667880d/front-500",
+      "tracklist": [
+        "車窓",
+        "憂一乗",
+        "夕凪、某、花惑い",
+        "雨とカプチーノ",
+        "湖の街",
+        "神様のダンス",
+        "雨晴るる",
+        "歩く",
+        "心に穴が空いた",
+        "森の教会",
+        "声",
+        "エイミー",
+        "海底、月明かり",
+        "ノーチラス"
       ],
+      "tierId": "s",
+      "tags": [],
       "notes": {
-        "why": "Cerdos voladores en vinilo rosa: el chiste se cuenta solo.",
-        "avoid": "Vendedores que no muestran fotos del disco a la luz."
+        "why": "",
+        "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T00:00:00.000Z",
+      "addedAt": "2026-12-25T07:17:34.998Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "0a567b61-f09d-4549-9d43-1c3e81c21b26",
-        "url": "https://musicbrainz.org/release/0a567b61-f09d-4549-9d43-1c3e81c21b26",
-        "query": "Pink Floyd Animals",
-        "fetchedAt": "2026-12-25T00:00:00.000Z"
+        "externalId": "4767ff51-927e-410c-a52e-b18d2091b747",
+        "url": "https://musicbrainz.org/release/4767ff51-927e-410c-a52e-b18d2091b747",
+        "query": "ヨルシカ",
+        "fetchedAt": "2026-12-25T07:17:38.924Z"
       }
     }
   ]

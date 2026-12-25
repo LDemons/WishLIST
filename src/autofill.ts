@@ -1,5 +1,5 @@
-import { BLACK } from './model'
-import type { DiscVariant, WishlistItem } from './types'
+import { BLACK, defaults } from './model'
+import type { DiscVariant, Kind, WishlistItem } from './types'
 
 const API = 'https://musicbrainz.org/ws/2/'
 const UUID = /[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i
@@ -41,7 +41,7 @@ export function suggestDisc(text: string): DiscVariant | null {
   }
   if (!colors.length) colors = ['#85888a']
   if (pattern !== 'solid' && colors.length === 1) colors.push(colors[0] === COLORS.white ? BLACK : COLORS.white)
-  return { pattern, colors, translucent, wear: 0 }
+  return { pattern, colors, translucent, labelColor: null, wear: 0 }
 }
 
 // --- Interpretar lo que se pega en el campo ---
@@ -77,17 +77,18 @@ export function parseInput(raw: string): Parsed {
   return { type: 'text', text }
 }
 
-const VINYL = 'format:(*vinyl*)'
+const FORMAT: { [K in Kind]: string } = { vinyl: 'format:(*vinyl*)', cd: 'format:(*cd*)' }
 const quote = (s: string) => `"${s.replace(/["\\]/g, '')}"`
 
-export function textQuery(text: string) {
+/** El formato ordena, no filtra: MusicBrainz tiene pocos vinilos de muchos artistas. */
+export function textQuery(text: string, kind: Kind) {
   const words = text.split(/[\s/]+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
   const all = words.map((w) => `(release:${quote(w)} OR artist:${quote(w)})`).join(' AND ')
   // un número de catálogo siempre lleva alguna cifra
-  return /\d/.test(text) ? `((${all}) OR catno:${quote(text)}) AND ${VINYL}` : `${all} AND ${VINYL}`
+  return `+(${/\d/.test(text) ? `(${all}) OR catno:${quote(text)}` : all}) ${FORMAT[kind]}^100`
 }
 
-const NOISE = new RegExp(`\\b(?:${COLOR}|${CLEAR}|vinyl|vinilo|vinilos|lp|disco|by|de|splatter|salpicado|marbled?|marmol|half|mitad|swirl|smoke|edition|edicion|limited|limitada)\\b`, 'gi')
+const NOISE = new RegExp(`\\b(?:${COLOR}|${CLEAR}|vinyl|vinilo|vinilos|lp|cds?|disco|by|de|splatter|salpicado|marbled?|marmol|half|mitad|swirl|smoke|edition|edicion|limited|limitada)\\b`, 'gi')
 export const stripNoise = (text: string) =>
   text.normalize('NFD').replace(/\p{M}/gu, '').replace(NOISE, ' ').replace(/\s+/g, ' ').trim()
 
@@ -102,7 +103,7 @@ interface MbRelease {
   disambiguation?: string
   'artist-credit'?: { name: string; joinphrase?: string }[]
   'label-info'?: { 'catalog-number'?: string; label?: { name: string } }[]
-  'release-group'?: { id: string; 'first-release-date'?: string }
+  'release-group'?: { id: string; 'primary-type'?: string; 'first-release-date'?: string }
   media?: { format?: string; tracks?: { number: string; title: string }[] }[]
 }
 
@@ -137,6 +138,7 @@ function countryName(code = '') {
 
 export interface Candidate {
   id: string
+  kind: Kind
   title: string
   artist: string
   year: number | null
@@ -147,12 +149,25 @@ export interface Candidate {
   format: string
   comment: string
   thumb: string | null
+  /** MusicBrainz no tiene el álbum en el formato pedido: sirven sus datos, no los de la edición. */
+  albumOnly?: boolean
 }
 
-function toCandidate(r: MbRelease): Candidate {
+const isKind = (format: string | undefined, kind: Kind) => (kind === 'cd' ? /cd/i : /vinyl/i).test(format ?? '')
+
+/** `wanted` decide cuando la edición trae los dos formatos o ninguno. */
+export function describeMedia(media: { format?: string }[], wanted: Kind): { kind: Kind; format: string } {
+  const has = (kind: Kind) => media.some((m) => isKind(m.format, kind))
+  const other: Kind = wanted === 'cd' ? 'vinyl' : 'cd'
+  const kind = !has(wanted) && has(other) ? other : wanted
+  const discs = media.filter((m) => isKind(m.format, kind))
+  const times = discs.length > 1 ? `${discs.length}×` : ''
+  if (kind === 'cd') return { kind, format: `${times}CD` }
+  return { kind, format: `${times}LP ${discs[0]?.format?.match(/^(\d+)"/)?.[1] ?? '12'}"` }
+}
+
+function toCandidate(r: MbRelease, wanted: Kind): Candidate {
   const label = r['label-info']?.find((l) => l.label && l.label.name !== '[no label]')
-  const discs = r.media?.length ?? 1
-  const inches = r.media?.[0]?.format?.match(/^(\d+)"/)?.[1] ?? '12'
   return {
     id: r.id,
     title: r.title,
@@ -162,10 +177,28 @@ function toCandidate(r: MbRelease): Candidate {
     label: label?.label?.name ?? '',
     catalogNumber: (r['label-info']?.[0]?.['catalog-number'] ?? '').replace('[none]', ''),
     barcode: r.barcode ?? '',
-    format: `${discs > 1 ? `${discs}×` : ''}LP ${inches}"`,
+    ...describeMedia(r.media ?? [], wanted),
     comment: r.disambiguation ?? '',
     thumb: r['release-group'] ? `https://coverartarchive.org/release-group/${r['release-group'].id}/front-250` : null,
   }
+}
+
+const asAlbum = (c: Candidate, kind: Kind): Candidate =>
+  ({ ...c, kind, format: defaults(kind).format, year: null, country: '', label: '', catalogNumber: '', barcode: '', comment: '', albumOnly: true })
+
+/** Primero las ediciones en el formato pedido; después, una vez cada uno, los álbumes que no lo tienen. */
+export function toCandidates(releases: MbRelease[], wanted: Kind): Candidate[] {
+  const editions = releases.filter((r) => r.media?.some((m) => isKind(m.format, wanted)))
+  const seen = new Set(editions.map((r) => r['release-group']?.id))
+  const albums = releases.filter((r) => {
+    const group = r['release-group']?.id
+    return !seen.has(group) && seen.add(group)
+  })
+  const isSingle = (r: MbRelease) => Number(r['release-group']?.['primary-type'] === 'Single')
+  return [
+    ...editions.map((r) => toCandidate(r, wanted)),
+    ...albums.toSorted((a, b) => isSingle(a) - isSingle(b)).map((r) => asAlbum(toCandidate(r, wanted), wanted)),
+  ]
 }
 
 export interface SearchResult {
@@ -186,48 +219,54 @@ export function byColor<T extends { comment: string }>(candidates: T[], hint: st
   return candidates.toSorted((a, b) => score(b) - score(a))
 }
 
-export async function searchReleases(raw: string, signal: AbortSignal): Promise<SearchResult> {
+export async function searchReleases(raw: string, kind: Kind, signal: AbortSignal): Promise<SearchResult> {
   const search = async (query: string) => {
-    const r = await mb<{ releases?: MbRelease[] }>(`release?fmt=json&limit=25&query=${encodeURIComponent(query)}`, signal)
-    return (r?.releases ?? []).map(toCandidate)
+    const r = await mb<{ releases?: MbRelease[] }>(`release?fmt=json&limit=100&query=${encodeURIComponent(query)}`, signal)
+    return r?.releases ?? []
   }
   const parsed = parseInput(raw)
 
   if (parsed.type === 'release') {
     const r = await mb<MbRelease>(`release/${parsed.id}?fmt=json&inc=labels+artist-credits+release-groups+media`, signal)
-    return { candidates: r ? [toCandidate(r)] : [], hint: '' }
+    return { candidates: r ? [toCandidate(r, kind)] : [], hint: '' }
   }
   if (parsed.type === 'barcode') {
     // el mismo código circula como UPC (12) y como EAN (13, con un cero delante)
     const bare = parsed.code.replace(/^0+/, '')
-    return { candidates: await search(`barcode:(${parsed.code} OR ${bare} OR 0${bare})`), hint: '' }
+    const found = await search(`barcode:(${parsed.code} OR ${bare} OR 0${bare})`)
+    return { candidates: found.map((r) => toCandidate(r, kind)), hint: '' }
   }
   if (parsed.type === 'discogs') {
     const rel = await mb<{ relations?: { release?: MbRelease }[] }>(`url?fmt=json&inc=release-rels&resource=${encodeURIComponent(parsed.url)}`, signal)
     const id = rel?.relations?.find((r) => r.release)?.release?.id
-    if (id) return searchReleases(`https://musicbrainz.org/release/${id}`, signal)
+    if (id) return searchReleases(`https://musicbrainz.org/release/${id}`, kind, signal)
   }
   if (!/[\p{L}\p{N}]/u.test(parsed.text)) return { candidates: [], hint: '' }
 
-  const exact = await search(textQuery(parsed.text))
-  if (exact.length) return { candidates: exact, hint: '' }
+  const hasEdition = (found: Candidate[]) => found.some((c) => !c.albumOnly)
+  const exact = toCandidates(await search(textQuery(parsed.text, kind)), kind)
+  if (hasEdition(exact)) return { candidates: exact, hint: '' }
   // "nevermind nirvana vinilo azul": lo que sobra describe el prensaje, no el título
   const core = stripNoise(parsed.text)
-  if (!core || core === parsed.text) return { candidates: [], hint: parsed.text }
-  return { candidates: byColor(await search(textQuery(core)), parsed.text), hint: parsed.text }
+  if (!core || core === parsed.text) return { candidates: exact, hint: '' }
+  const loose = toCandidates(await search(textQuery(core, kind)), kind)
+  if (exact.length && !hasEdition(loose)) return { candidates: exact, hint: '' }
+  return { candidates: byColor(loose, parsed.text), hint: parsed.text }
 }
 
 /** Trae la ficha completa y la vuelca sobre un ítem en blanco. */
 export async function fetchDetails(c: Candidate, base: WishlistItem, query: string, hint: string, signal: AbortSignal): Promise<WishlistItem> {
   const r = await mb<MbRelease>(`release/${c.id}?fmt=json&inc=recordings+labels+artist-credits+release-groups`, signal)
   if (!r) throw new Error('Esa edición ya no existe en MusicBrainz')
-  const full = toCandidate(r)
+  const full = c.albumOnly ? asAlbum(toCandidate(r, c.kind), c.kind) : toCandidate(r, c.kind)
   const group = r['release-group']
+  const page = c.albumOnly && group ? { type: 'release-group', id: group.id } : { type: 'release', id: r.id }
   return {
     ...base,
+    kind: full.kind,
     title: full.title,
     artist: full.artist,
-    year: yearOf(group?.['first-release-date']) ?? full.year,
+    year: yearOf(group?.['first-release-date']) ?? yearOf(r.date),
     pressingYear: full.year,
     country: full.country,
     label: full.label,
@@ -237,8 +276,9 @@ export async function fetchDetails(c: Candidate, base: WishlistItem, query: stri
     // la portada del álbum, no la de la edición: en prensajes de color suele ser una foto de producto
     cover: group ? `https://coverartarchive.org/release-group/${group.id}/front-500` : null,
     tracklist: r.media?.flatMap((m) => m.tracks ?? []).map((t) => t.title).slice(0, 80) ?? [],
-    disc: suggestDisc(full.comment) ?? suggestDisc(hint) ?? base.disc,
-    source: { provider: 'musicbrainz', externalId: r.id, url: `https://musicbrainz.org/release/${r.id}`, query, fetchedAt: new Date().toISOString() },
+    // en un CD el comentario habla de la edición, no del color de la impresión
+    disc: (full.kind === 'vinyl' && (suggestDisc(full.comment) ?? suggestDisc(hint))) || defaults(full.kind).disc,
+    source: { provider: 'musicbrainz', externalId: page.id, url: `https://musicbrainz.org/${page.type}/${page.id}`, query, fetchedAt: new Date().toISOString() },
   }
 }
 
@@ -248,5 +288,5 @@ export function fromText(raw: string, base: WishlistItem): WishlistItem {
   if (parsed.type === 'barcode') return { ...base, title: `Código ${parsed.code}`, barcode: parsed.code }
   const text = ('text' in parsed && parsed.text) || raw.trim()
   const [artist, ...title] = text.split(/\s+[-–—]\s+/)
-  return { ...base, ...(title.length ? { artist, title: title.join(' - ') } : { title: text }), disc: suggestDisc(text) ?? base.disc }
+  return { ...base, ...(title.length ? { artist, title: title.join(' - ') } : { title: text }), disc: (base.kind === 'vinyl' && suggestDisc(text)) || base.disc }
 }

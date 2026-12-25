@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import { httpsUrl, PATTERNS } from '../model'
-import type { DiscPattern, DiscVariant, Tier, WishlistItem } from '../types'
-import { Disc } from './Disc'
+import { defaults, httpsUrl, PATTERNS } from '../model'
+import type { DiscPattern, DiscVariant, Kind, Tier, WishlistItem } from '../types'
+import { Disc, labelColorOf } from './Disc'
+import { KindPicker } from './KindPicker'
 import { Record } from './Record'
 import { Tag } from './Tag'
 
@@ -24,6 +25,16 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
   const set = (patch: Partial<WishlistItem>) => setItem((i) => ({ ...i, ...patch }))
   const setDisc = (patch: Partial<DiscVariant>) => setItem((i) => ({ ...i, disc: { ...i.disc, ...patch } }))
 
+  const cd = item.kind === 'cd'
+  // lo que sigue como venía de fábrica cambia con el tipo; lo elegido a mano se conserva
+  const setKind = (kind: Kind) => {
+    const [from, to] = [defaults(item.kind), defaults(kind)]
+    set({
+      kind,
+      disc: JSON.stringify(item.disc) === JSON.stringify(from.disc) ? to.disc : item.disc,
+      format: item.format === from.format ? to.format : item.format,
+    })
+  }
   const setPattern = (pattern: DiscPattern) => {
     const { colors } = item.disc
     // un patrón de dos colores con uno solo definido no se vería
@@ -45,7 +56,7 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
       cover: item.cover?.trim() || null,
       tags: t && !item.tags.includes(t) ? [...item.tags, t] : item.tags,
       tracklist: tracks.split('\n').map((l) => l.trim()).filter(Boolean),
-      disc: { ...item.disc, colors: item.disc.colors.slice(0, colorCount(item.disc)) },
+      disc: cd ? { ...defaults('cd').disc, colors: item.disc.colors.slice(0, 1) } : { ...item.disc, colors: item.disc.colors.slice(0, colorCount(item.disc)) },
     })
   }
   const text = (key: 'title' | 'artist' | 'label' | 'catalogNumber' | 'barcode' | 'format' | 'country', name: string, required = false) => (
@@ -63,6 +74,7 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
       </div>
 
       <div className="fields">
+        <KindPicker value={item.kind} onChange={setKind} />
         <fieldset>
           <legend>Nivel</legend>
           <div className="choices">
@@ -81,10 +93,15 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
         </fieldset>
 
         <label>Por qué lo quiero<textarea rows={2} maxLength={2000} value={item.notes.why} onChange={(e) => set({ notes: { ...item.notes, why: e.target.value } })} /></label>
-        <label>Qué prensaje evitar<textarea rows={2} maxLength={2000} value={item.notes.avoid} onChange={(e) => set({ notes: { ...item.notes, avoid: e.target.value } })} /></label>
+        <label>Qué {cd ? 'edición' : 'prensaje'} evitar<textarea rows={2} maxLength={2000} value={item.notes.avoid} onChange={(e) => set({ notes: { ...item.notes, avoid: e.target.value } })} /></label>
 
         <fieldset>
           <legend>Disco</legend>
+          {cd ? (
+            <div className="disc-options">
+              <label className="swatch"><input type="color" value={item.disc.colors[0]} onChange={(e) => setDisc({ colors: [e.target.value] })} />Color impreso en el CD</label>
+            </div>
+          ) : (<>
           <div className="choices patterns">
             {PATTERNS.map((p) => (
               <label key={p} className="choice">
@@ -97,9 +114,11 @@ export function ItemForm({ initial, tiers, knownTags, onSave, onCancel }: {
             {COLOR_NAMES.slice(0, colorCount(item.disc)).map((name, n) => (
               <label key={name} className="swatch"><input type="color" value={item.disc.colors[n] ?? item.disc.colors.at(-1)} onChange={(e) => setDisc({ colors: Object.assign([...item.disc.colors], { [n]: e.target.value }) })} />{name}</label>
             ))}
+            <label className="swatch"><input type="color" value={labelColorOf(item.disc, item.id, item.title)} onChange={(e) => setDisc({ labelColor: e.target.value })} />Galleta (centro)</label>
             <label className="check"><input type="checkbox" checked={item.disc.translucent} onChange={(e) => setDisc({ translucent: e.target.checked })} />Translúcido</label>
             <label className="wear">Desgaste<input type="range" min={0} max={1} step={0.05} value={item.disc.wear} onChange={(e) => setDisc({ wear: Number(e.target.value) })} /></label>
           </div>
+          </>)}
         </fieldset>
 
         {/* un campo inválido dentro de un details cerrado bloquearía el envío sin explicación */}

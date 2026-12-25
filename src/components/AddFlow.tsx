@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { fetchDetails, fromText, searchReleases, suggestDisc, type Candidate, type SearchResult } from '../autofill'
 import { blankItem } from '../model'
-import type { Tier, WishlistItem } from '../types'
+import type { Kind, Tier, WishlistItem } from '../types'
 import { Disc } from './Disc'
 import { ItemForm } from './ItemForm'
+import { KindPicker } from './KindPicker'
 
 type State =
   | { step: 'idle' }
@@ -21,7 +22,8 @@ export function AddFlow({ tiers, knownTags, onSave, onCancel }: {
 }) {
   const [query, setQuery] = useState('')
   const [state, setState] = useState<State>({ step: 'idle' })
-  const [blank] = useState(() => blankItem(tiers.at(-1)!.id))
+  const [kind, setKind] = useState<Kind>('vinyl')
+  const blank = blankItem(tiers.at(-1)!.id, kind)
   const request = useRef<AbortController>(null)
   useEffect(() => () => request.current?.abort(), [])
 
@@ -43,14 +45,13 @@ export function AddFlow({ tiers, knownTags, onSave, onCancel }: {
       if (!signal.aborted) setState({ step: 'form', draft })
     })
 
-  const search = (e?: FormEvent) => {
-    e?.preventDefault()
+  const search = (kind: Kind) => {
     if (!query.trim()) return
     run(async (signal) => {
       setState({ step: 'searching' })
-      const result = await searchReleases(query, signal)
+      const result = await searchReleases(query, kind, signal)
       if (signal.aborted) return
-      if (result.candidates.length === 1) return choose(result.candidates[0], result)
+      if (result.candidates.length === 1 && !result.candidates[0].albumOnly) return choose(result.candidates[0], result)
       setState(result.candidates.length ? { step: 'choose', result, loading: null } : { step: 'none' })
     })
   }
@@ -65,14 +66,16 @@ export function AddFlow({ tiers, knownTags, onSave, onCancel }: {
     <div className="actions">
       <button type="button" className="primary" onClick={() => onSave(fromText(query, blank))}>Guardar así y completar después</button>
       <button type="button" onClick={byHand}>Completar a mano</button>
-      {state.step === 'failed' && <button type="button" onClick={() => search()}>Reintentar</button>}
+      {state.step === 'failed' && <button type="button" onClick={() => search(kind)}>Reintentar</button>}
     </div>
   )
 
   return (
     <div className="add">
       <h2>Agregar un disco</h2>
-      <form onSubmit={search} className="ask">
+      {/* con una búsqueda ya hecha, cambiar de formato la repite */}
+      <KindPicker value={kind} onChange={(k) => { setKind(k); if (state.step !== 'idle') search(k) }} />
+      <form onSubmit={(e: FormEvent) => { e.preventDefault(); search(kind) }} className="ask">
         <input autoFocus type="text" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Qué disco buscas" aria-describedby="ayuda-buscar" placeholder="Slowdive Souvlaki" maxLength={300} />
         <button type="submit" className="primary" disabled={!query.trim() || state.step === 'searching'}>Buscar</button>
       </form>
@@ -86,14 +89,14 @@ export function AddFlow({ tiers, knownTags, onSave, onCancel }: {
             <ul className="candidates" aria-hidden="true">{[0, 1, 2, 3].map((n) => <li key={n} className="ghost" />)}</ul>
           </>
         )}
-        {state.step === 'none' && <div className="fallback"><p><strong>No encontré ese vinilo.</strong> Prueba con menos palabras o guárdalo con lo que escribiste.</p>{fallback}</div>}
+        {state.step === 'none' && <div className="fallback"><p><strong>No encontré ese {kind === 'cd' ? 'CD' : 'vinilo'}.</strong> Prueba con menos palabras o guárdalo con lo que escribiste.</p>{fallback}</div>}
         {state.step === 'failed' && <div className="fallback"><p><strong>MusicBrainz no responde ahora.</strong> Puedes guardar el disco igual y completarlo luego.</p>{fallback}</div>}
         {state.step === 'choose' && (
           <>
-            <p className="count">{state.result.candidates.length === 1 ? 'Una edición encontrada.' : `Hay ${state.result.candidates.length} ediciones. ¿Cuál buscas?`}</p>
+            <p className="count">{state.result.candidates.length === 1 ? 'Hay un resultado.' : `Hay ${state.result.candidates.length} resultados. ¿Cuál buscas?`}</p>
             <ul className="candidates">
               {state.result.candidates.map((c) => {
-                const disc = suggestDisc(c.comment)
+                const disc = c.kind === 'vinyl' && suggestDisc(c.comment)
                 return (
                   <li key={c.id}>
                     <button type="button" onClick={() => choose(c, state.result)} disabled={state.loading !== null} aria-busy={state.loading === c.id}>
@@ -101,7 +104,9 @@ export function AddFlow({ tiers, knownTags, onSave, onCancel }: {
                       <span className="what">
                         <strong>{c.title}</strong>
                         <span>{c.artist}</span>
-                        <span className="facts">{[c.year ?? 'Sin fecha', c.country, c.label, c.catalogNumber, c.format].filter(Boolean).join(' · ')}</span>
+                        <span className="facts">{c.albumOnly
+                          ? `Sin ${c.kind === 'cd' ? 'CD' : 'vinilo'} en MusicBrainz: trae solo los datos del álbum`
+                          : [c.year ?? 'Sin fecha', c.country, c.label, c.catalogNumber, c.format].filter(Boolean).join(' · ')}</span>
                         {c.comment && <em>{c.comment}</em>}
                       </span>
                       {disc && <Disc disc={disc} title="" artist="" seed={c.id} />}
