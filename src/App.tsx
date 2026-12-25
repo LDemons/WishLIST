@@ -48,6 +48,11 @@ export function App() {
   const knownTags = [...new Set(data.items.flatMap((i) => i.tags))]
   const current = dialog && 'id' in dialog ? data.items.find((i) => i.id === dialog.id) : undefined
 
+  // el orden en pantalla: nivel por nivel, con los filtros puestos
+  const shown = tiers.flatMap((t) => items.filter((i) => i.tierId === t.id))
+  const at = shown.findIndex((i) => i.id === current?.id)
+  const near = at >= 0 && shown.length > 1 ? { prev: shown.at(at - 1)!, next: shown[(at + 1) % shown.length], onTurn: (id: string) => open({ type: 'detail', id }) } : undefined
+
   const open = (d: Dialog) => {
     if ('id' in d) returnTo.current = d.id
     setDialog(d)
@@ -170,7 +175,7 @@ export function App() {
         )}
         {dialog?.type === 'detail' && current && (
           <Detail
-            key="detail" item={current} tier={tiers.find((t) => t.id === current.tierId)!} onClose={close}
+            key="detail" item={current} tier={tiers.find((t) => t.id === current.tierId)!} onClose={close} near={near}
             owner={OWNER ? {
               onEdit: () => open({ type: 'edit', id: current.id }),
               onStatus: (status) => { setItems((all) => all.map((i) => (i.id === current.id ? { ...i, status } : i))); close(); say(`${current.title} ${DONE[status]}.`) },

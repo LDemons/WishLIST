@@ -111,6 +111,16 @@ Las claves van en `.env.discogs`, que git ignora, con las líneas `DISCOGS_KEY=`
 
 This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.
 
+### Vista previa
+
+La ficha busca el disco en Deezer ([src/deezer.ts](src/deezer.ts)), por código de barras o por artista y título, y toca fragmentos de 30 segundos de sus canciones, uno tras otro. Se puede cambiar de canción, también tocándola en la lista **Canciones**, donde brilla la que suena, y mover el avance; mientras suena, el disco gira a 33⅓ rpm (quieto con `prefers-reduced-motion`). Funciona también en la página publicada: no usa clave.
+
+Se consulta cada vez que se abre una ficha, porque los enlaces de audio vencen a los 15 minutos. Deezer no abre CORS, así que la consulta es JSONP: la página ejecuta la respuesta de `api.deezer.com`. Si no encuentra el disco, lo dice.
+
+### Ficha
+
+El fondo, la canción que suena y la barra de avance usan el color que más se nota en la portada ([src/coverColor.ts](src/coverColor.ts)); si no hay portada o no se puede leer, el del nivel. Las flechas pasan al disco de al lado en el orden de la pantalla, con los filtros puestos.
+
 ### Más adelante, si hace falta
 
 - **Cambiar el estilo**: los colores base, la letra y los tamaños están juntos al inicio de [src/styles.css](src/styles.css); los colores de cada nivel se cambian desde la página.

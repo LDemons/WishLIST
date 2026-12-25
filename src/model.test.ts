@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest'
 import { byColor, describeMedia, fromText, latinName, mentionedArtist, parseInput, stripNoise, suggestDisc, textQuery, toCandidates } from './autofill'
 import { findDisc } from './circle'
+import { mainColor } from './coverColor'
+import { matchTracks, namesOf, pickAlbum } from './deezer'
 import { bestPhoto } from './discogs'
 import { blankItem, filterItems, inkOn, moveItem, NO_FILTERS, parseWishlist, renameTag, tagColor } from './model'
 
@@ -153,4 +155,30 @@ test('descarta datos hostiles o rotos', () => {
   expect(i).toMatchObject({ cover: null, source: null, disc: { pattern: 'solid', colors: ['#171614'], wear: 1 }, tierId: 's' })
   expect(parseWishlist('x')).toBeNull()
   expect(inkOn('#ffffff')).toBe('#191712')
+})
+
+test('la vista previa es del mismo artista y del álbum, no de un single ni de un karaoke', () => {
+  const album = (name: string, title: string, nb_tracks: number) => ({ artist: { name }, title, nb_tracks })
+  const found = [album('Karaoke', 'The Getaway', 13), album('Red Hot Chili Peppers', 'The Getaway', 1), album('Red Hot Chili Peppers', 'The Getaway', 13)]
+  expect(pickAlbum(found, 'Red Hot Chili Peppers', 'The Getaway')).toBe(found[2])
+  expect(pickAlbum(found, 'Red Hot Chili Peppers', 'The')).toBe(found[1])
+  expect(pickAlbum(found, 'Djo', 'The Getaway')).toBeUndefined()
+  expect(pickAlbum([album('Toby Fox', 'UNDERTALE Soundtrack', 101)], 'Toby Fox', 'UNDERTALE')?.nb_tracks).toBe(101)
+  expect(pickAlbum([album('Arctic Monkeys', 'Amazing', 9)], 'Arctic Monkeys', 'AM')).toBeUndefined()
+  expect(namesOf('Tousaku / Plagiarism')).toEqual(['Tousaku / Plagiarism', 'Tousaku', 'Plagiarism'])
+  expect(namesOf('D o n’ t   L a u g h')).toEqual(['Don’t Laugh'])
+})
+
+test('cada canción de la lista encuentra la suya en Deezer', () => {
+  expect(matchTracks(['Shasou / Train window', 'Gold', 'Demo'], ['Gold Rush', 'Gold', 'Train Window (Live)', 'Shots'])).toEqual([2, 1, -1])
+  expect(matchTracks(['Kumo to Yuurei', 'Elma'], ['雲と幽霊', 'エルマ'])).toEqual([0, 1])
+  expect(matchTracks(['Uno'], [])).toEqual([-1])
+})
+
+test('el fondo de la ficha toma el color que más se nota en la portada', () => {
+  const image = (...pixels: [number, number, number, number][]) => new Uint8ClampedArray(pixels.flatMap(([r, g, b, times]) => Array(times).fill([r, g, b, 255]).flat()))
+  expect(mainColor(image([10, 10, 10, 80], [200, 40, 30, 20]))).toBe('#c8281e') // mucho negro y algo de rojo
+  expect(mainColor(image([30, 90, 200, 60], [200, 40, 30, 20]))).toBe('#1e5ac8')
+  expect(mainColor(image([0, 0, 0, 10]))).toBe('#5c5c5c')
+  expect(mainColor(image([255, 255, 255, 10]))).toBe('#adadad')
 })

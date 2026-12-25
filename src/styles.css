@@ -156,7 +156,7 @@ button.tag[aria-pressed='true'] { background: var(--tag); color: var(--on-tag); 
   .tile:hover .disc-peek { transform: translateX(34%) rotate(24deg); }
   .tile:hover .disc-second { transform: translateX(50%) rotate(40deg); }
   .record:hover .gloss { opacity: 1; }
-  .bar button:hover, .actions button:hover, .empty button:hover, .add-tier:hover { background: #1917121f; }
+  .bar button:hover, .actions button:hover, .empty button:hover, .add-tier:hover, .tracks button:not(.sounding):hover { background: #1917121f; }
   button.primary:hover, .bar button[aria-pressed='true']:hover, .ask button:hover { background: #3a3529 !important; }
 }
 .tile:focus-visible .disc-peek { transform: translateX(34%) rotate(24deg); }
@@ -213,7 +213,7 @@ li[data-kind='cd'] { --w: calc(var(--size) * 0.8); }
 .tier-tools > * { width: 100% !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; }
 .tier-tools button { border: 0; border-radius: 4px; background: #0000001f; }
 .tier-tools input { border: 1.5px solid currentColor; }
-.tier-tools svg, .close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.tier-tools svg, .close svg, .turn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 .add-tier { margin-top: 22px; }
 
 /* --- Colección --- */
@@ -237,13 +237,17 @@ dialog::backdrop { background: none; }
 dialog:not([open]) { z-index: 10; pointer-events: none; }
 .scrim { position: absolute; inset: 0; background: #14120dbd; }
 .sheet { position: relative; width: min(1180px, 100%); max-height: 100%; }
-.close { position: absolute; z-index: 5; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); }
+.close, .turn button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); }
+.close { position: absolute; z-index: 5; top: 12px; right: 12px; }
 
 .detail { display: grid; grid-template-columns: 1.3fr 1fr; height: min(720px, 100%); }
-.stage { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 8px 0 0 8px; background: radial-gradient(circle at 38% 34%, #ffffff42, transparent 62%), var(--tier); color: var(--on-tier); }
+.stage { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 8px 0 0 8px; background: radial-gradient(circle at 38% 34%, #ffffff42, transparent 62%), var(--stage); color: var(--on-stage); transition: background-color 500ms ease, color 500ms ease; }
 .stage-tier { position: absolute; left: 26px; top: 22px; max-width: 80%; font-size: 1.75rem; font-weight: 900; font-stretch: 120%; line-height: 1; }
 .stage-record { grid-area: 1 / 1; z-index: 1; align-self: center; width: 56%; margin-left: 8%; }
 .stage-record .sleeve { box-shadow: 0 2px 2px #0005, 0 30px 44px -14px #000a; }
+.turn { grid-area: 1 / 1; z-index: 2; align-self: end; display: flex; justify-content: space-between; padding: 20px; pointer-events: none; }
+.turn button { pointer-events: auto; transition: scale 140ms var(--out); }
+.turn button:active { scale: 0.94; }
 .info { padding: 40px 36px 32px; overflow: auto; border-radius: 0 8px 8px 0; background: var(--paper); scrollbar-width: thin; }
 .info h2 { padding-right: 36px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; font-stretch: 108%; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .artist { margin-top: 6px; font-size: 1.1875rem; }
@@ -259,9 +263,22 @@ dt { color: var(--soft); font-size: 0.875rem; }
 dd { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .tracks { margin-top: 6px; columns: 2 150px; column-gap: 20px; font-size: 0.9375rem; line-height: 1.35; }
 .tracks li { padding: 3px 0; break-inside: avoid; }
+.tracks button { margin: -3px -7px; padding: 3px 7px; border: 0; border-radius: 4px; background: none; text-align: left; }
+.tracks .sounding { background: linear-gradient(105deg, transparent 35%, #fff8 50%, transparent 65%) 160% 0 / 250% 100% no-repeat, var(--stage); color: var(--on-stage); font-weight: 700; animation: sounding 1.8s linear infinite; }
+@keyframes sounding { 50% { box-shadow: 0 0 14px 2px var(--stage); } to { background-position: -60% 0, 0 0; } }
 .source { margin-top: 18px; font-size: 0.9375rem; }
 a { color: inherit; text-underline-offset: 4px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.player .actions { flex-wrap: nowrap; }
+.player button { flex: none; width: 44px; padding: 0; }
+.player svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.player select { min-width: 0; text-overflow: ellipsis; }
+.progress { display: flex; gap: 12px; align-items: center; margin-top: 8px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progress input { accent-color: var(--stage); flex: 1; min-width: 0; height: 28px; margin: 0; cursor: pointer; }
+/* 33⅓ vueltas por minuto; al pausar se queda donde iba */
+.stage-record .disc-art { animation: spin 1.8s linear infinite paused; }
+.detail:has(.playing) .disc-art { animation-play-state: running; }
+@keyframes spin { to { rotate: 360deg; } }
 
 /* --- Alta y edición --- */
 .editor { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; border-radius: 8px; background: var(--ground); }
@@ -343,9 +360,10 @@ summary { padding: 10px 0; cursor: pointer; }
   .tier-tools > * { height: 40px !important; }
   dialog { padding: 0; }
   .detail { grid-template: 'stage' auto 'info' auto / 100%; align-content: start; height: 100dvh; overflow: auto; background: var(--paper); }
-  .stage, .stage-record { grid-area: stage; }
+  .stage, .stage-record, .turn { grid-area: stage; }
   .stage { border-radius: 0; }
-  .stage-record { width: 54%; margin: 62px 0 34px 7%; }
+  .stage-record { width: 54%; margin: 62px 0 76px 7%; }
+  .turn { padding: 16px; }
   .info { grid-area: info; padding: 26px 20px 40px; overflow: visible; border-radius: 0; }
   .editor { height: 100dvh; border-radius: 0; }
   .item-form { grid-template-columns: minmax(0, 1fr); }
