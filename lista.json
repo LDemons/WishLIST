@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "title": "Vinilos que busco",
+  "sample": true,
+  "tiers": [
+    {
+      "id": "s",
+      "name": "S",
+      "note": "Los griales",
+      "color": "#e2523a"
+    },
+    {
+      "id": "a",
+      "name": "A",
+      "note": "El próximo que cae",
+      "color": "#f0b323"
+    },
+    {
+      "id": "b",
+      "name": "B",
+      "note": "Con buen precio",
+      "color": "#2f7f5f"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "note": "Si aparece, aparece",
+      "color": "#3a62b5"
+    }
+  ],
+  "items": [
+    {
+      "id": "ejemplo-1",
+      "kind": "vinyl",
+      "title": "Rumours",
+      "artist": "Fleetwood Mac",
+      "year": 1977,
+      "pressingYear": 1977,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "BSK 3010",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6/front-500",
+      "tracklist": [
+        "Second Hand News",
+        "Dreams",
+        "Never Going Back Again",
+        "Don’t Stop",
+        "Go Your Own Way",
+        "Songbird",
+        "The Chain",
+        "You Make Loving Fun",
+        "I Don’t Want to Know",
+        "Oh Daddy",
+        "Gold Dust Woman"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "wear": 0.7
+      },
+      "tierId": "s",
+      "tags": [
+        "grail"
+      ],
+      "notes": {
+        "why": "Suena en todas las mudanzas de mi vida. Quiero la copia de época, con su desgaste incluido.",
+        "avoid": "Copias con el lomo abierto o la funda reparada con cinta."
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T00:00:00.000Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "081ea37e-db59-4332-8cd2-ad020cb93af6",
+        "url": "https://musicbrainz.org/release/081ea37e-db59-4332-8cd2-ad020cb93af6",
+        "query": "Fleetwood Mac Rumours",
+        "fetchedAt": "2026-12-25T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "ejemplo-2",
+      "kind": "vinyl",
+      "title": "To Pimp a Butterfly",
+      "artist": "Kendrick Lamar",
+      "year": 2015,
+      "pressingYear": 2015,
+      "country": "Australia",
+      "label": "",
+      "catalogNumber": "AFTMB002295802LP",
+      "barcode": "",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/d9103c72-3807-4378-9ce7-b6f3e8fdd547/front-500",
+      "tracklist": [
+        "Wesley’s Theory",
+        "For Free? (interlude)",
+        "King Kunta",
+        "Institutionalized",
+        "These Walls",
+        "u",
+        "For Sale? (interlude)",
+        "Momma",
+        "Hood Politics",
+        "How Much a Dollar Cost",
+        "Complexion (A Zulu Love)",
+        "The Blacker the Berry",
+        "i",
+        "Alright",
+        "You Ain’t Gotta Lie (Momma Said)",
+        "Mortal Man"
+      ],
+      "disc": {
+        "pattern": "marble",
+        "colors": [
+          "#ef8fb0",
+          "#f1eee6"
+        ],
+        "translucent": false,
+        "wear": 0
+      },
+      "tierId": "s",
+      "tags": [
+        "edición limitada",
+        "grail"
+      ],
+      "notes": {
+        "why": "Para escucharlo entero, de una sentada y con la letra en la mano.",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T00:00:00.000Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "26efcf67-8ff3-4356-b37f-f1088950ba9c",
+        "url": "https://musicbrainz.org/release/26efcf67-8ff3-4356-b37f-f1088950ba9c",
+        "query": "Kendrick Lamar To Pimp a Butterfly",
+        "fetchedAt": "2026-12-25T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "ejemplo-3",
+      "kind": "vinyl",
+      "title": "Souvlaki",
+      "artist": "Slowdive",
+      "year": 1993,
+      "pressingYear": 2020,
+      "country": "Países Bajos",
+      "label": "Music on Vinyl",
+      "catalogNumber": "MOVLP202",
+      "barcode": "8719262017290",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/46482030-ef12-319c-9c5a-5d04c39d574b/front-500",
+      "tracklist": [
+        "Alison",
+        "Machine Gun",
+        "40 Days",
+        "Sing",
+        "Here She Comes",
+        "Souvlaki Space Station",
+        "When the Sun Hits",
+        "Altogether",
+        "Melon Yellow",
+        "Dagger"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#c4232b"
+        ],
+        "translucent": true,
+        "wear": 0
+      },
+      "tierId": "a",
+      "tags": [
+        "urgente"
+      ],
+      "notes": {
+        "why": "When the Sun Hits en rojo translúcido, a contraluz.",
+        "avoid": "La negra estándar: esta la quiero solo por el color."
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T00:00:00.000Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "29ee2675-b3cc-494c-b566-c7f3fac032ae",
+        "url": "https://musicbrainz.org/release/29ee2675-b3cc-494c-b566-c7f3fac032ae",
+        "query": "Slowdive Souvlaki",
+        "fetchedAt": "2026-12-25T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "ejemplo-4",
+      "kind": "vinyl",
+      "title": "Nevermind",
+      "artist": "Nirvana",
+      "year": 1991,
+      "pressingYear": null,
+      "country": "",
+      "label": "Rough Trade",
+      "catalogNumber": "8853579RT50",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-500",
+      "tracklist": [
+        "Smells Like Teen Spirit",
+        "In Bloom",
+        "Come as You Are",
+        "Breed",
+        "Lithium",
+        "Polly",
+        "Territorial Pissings",
+        "Drain You",
+        "Lounge Act",
+        "Stay Away",
+        "On a Plain",
+        "Something in the Way"
+      ],
+      "disc": {
+        "pattern": "splatter",
+        "colors": [
+          "#dce6e8",
+          "#2456b0"
+        ],
+        "translucent": false,
+        "wear": 0
+      },
+      "tierId": "a",
+      "tags": [
+        "edición limitada"
+      ],
+      "notes": {
+        "why": "El azul de la portada, salpicado por todo el disco.",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T00:00:00.000Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "9cb6b683-13b2-4931-8a68-1c187e8c5a0a",
+        "url": "https://musicbrainz.org/release/9cb6b683-13b2-4931-8a68-1c187e8c5a0a",
+        "query": "Nirvana Nevermind",
+        "fetchedAt": "2026-12-25T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "ejemplo-5",
+      "kind": "vinyl",
+      "title": "Space Invader",
+      "artist": "Ace Frehley",
+      "year": 2014,
+      "pressingYear": 2023,
+      "country": "Estados Unidos",
+      "label": "MNRK Heavy",
+      "catalogNumber": "MNK-LP-46919",
+      "barcode": "634164691912",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/6052ba3d-ed38-4621-b70c-4c92b64225a3/front-500",
+      "tracklist": [
+        "Space Invader",
+        "Gimme a Feelin’ (radio edit)",
+        "I Wanna Hold You",
+        "Change",
+        "Toys",
+        "Immortal Pleasures",
+        "Inside the Vortex",
+        "What Every Girl Wants",
+        "Past the Milky Way",
+        "Reckless",
+        "The Joker",
+        "Starship"
+      ],
+      "disc": {
+        "pattern": "half",
+        "colors": [
+          "#171614",
+          "#ec6d1e"
+        ],
+        "translucent": false,
+        "wear": 0
+      },
+      "tierId": "b",
+      "tags": [
+        "para regalar"
+      ],
+      "notes": {
+        "why": "Para mi hermano, que tiene el póster desde siempre.",
+        "avoid": "La edición mitad transparente, mitad azul."
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T00:00:00.000Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "65ad0fa0-d6a7-40f1-b766-51bd1f8a63cb",
+        "url": "https://musicbrainz.org/release/65ad0fa0-d6a7-40f1-b766-51bd1f8a63cb",
+        "query": "Ace Frehley Space Invader",
+        "fetchedAt": "2026-12-25T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "ejemplo-6",
+      "kind": "vinyl",
+      "title": "Animals",
+      "artist": "Pink Floyd",
+      "year": 1977,
+      "pressingYear": 1977,
+      "country": "Alemania",
+      "label": "Harvest",
+      "catalogNumber": "1C 064-98 434",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/20c77fb4-1c9f-33c8-9d7e-c4977f11e847/front-500",
+      "tracklist": [
+        "Pigs on the Wing, Part 1",
+        "Dogs",
+        "Pigs (Three Different Ones)",
+        "Sheep",
+        "Pigs on the Wing, Part 2"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#ef8fb0"
+        ],
+        "translucent": false,
+        "wear": 0.35
+      },
+      "tierId": "c",
+      "tags": [
+        "edición limitada"
+      ],
+      "notes": {
+        "why": "Cerdos voladores en vinilo rosa: el chiste se cuenta solo.",
+        "avoid": "Vendedores que no muestran fotos del disco a la luz."
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T00:00:00.000Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "0a567b61-f09d-4549-9d43-1c3e81c21b26",
+        "url": "https://musicbrainz.org/release/0a567b61-f09d-4549-9d43-1c3e81c21b26",
+        "query": "Pink Floyd Animals",
+        "fetchedAt": "2026-12-25T00:00:00.000Z"
+      }
+    }
+  ]
+}

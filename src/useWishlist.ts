@@ -1,0 +1,80 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { parseWishlist } from './model'
+import type { Wishlist, WishlistItem } from './types'
+
+/** Solo se edita con `npm run dev`; el sitio publicado es siempre de lectura. */
+export const OWNER = import.meta.env.DEV
+const PATH = './lista.json'
+
+async function read(): Promise<Wishlist> {
+  const res = await fetch(PATH, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`lista.json: ${res.status}`)
+  const raw = await res.json()
+  const list = parseWishlist(raw)
+  // si el archivo se tocó a mano y algo no se entiende, no abrir para editar: guardar borraría esa parte
+  if (!list || (OWNER && list.items.length !== raw.items?.length)) throw new Error('lista.json tiene datos que no se entienden')
+  return list
+}
+
+export function useWishlist() {
+  const [data, setData] = useState<Wishlist | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [unsaved, setUnsaved] = useState(false)
+  const latest = useRef(data)
+  latest.current = data
+  const synced = useRef<Wishlist | null>(null) // lo último que se sabe que está en el archivo
+  const queue = useRef(Promise.resolve())
+
+  const load = useCallback(async () => {
+    const before = latest.current
+    if (before !== synced.current) return
+    try {
+      const found = await read()
+      if (latest.current !== before || JSON.stringify(found) === JSON.stringify(before)) return
+      synced.current = found
+      setData(found)
+    } catch (e) {
+      console.error(e)
+      if (!before) setFailed(true)
+    }
+  }, [])
+
+  const write = useCallback(() => {
+    // de a una: dos escrituras cruzadas podrían dejar la versión vieja
+    queue.current = queue.current.then(async () => {
+      const next = latest.current
+      if (!next || next === synced.current) return
+      try {
+        const res = await fetch(PATH, { method: 'PUT', body: JSON.stringify(next, null, 2) })
+        if (res.status !== 204) throw new Error(String(res.status)) // un 200 sería otro servidor respondiendo cualquier cosa
+        synced.current = next
+        setUnsaved(false)
+      } catch {
+        setUnsaved(true)
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    load()
+    if (!OWNER) return
+    // al volver a esta pestaña, adoptar lo que se haya cambiado en otra o a mano
+    window.addEventListener('focus', load)
+    return () => window.removeEventListener('focus', load)
+  }, [load])
+
+  useEffect(() => {
+    if (OWNER) write()
+  }, [data, write])
+
+  useEffect(() => {
+    if (!unsaved) return
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [unsaved])
+
+  const update = (fn: (w: Wishlist) => Wishlist) => setData((d) => d && fn(d))
+  const setItems = (fn: (items: WishlistItem[]) => WishlistItem[]) => update((d) => ({ ...d, items: fn(d.items) }))
+  return { data, failed, unsaved, retry: write, update, setItems }
+}
