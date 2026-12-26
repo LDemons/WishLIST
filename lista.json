@@ -160,7 +160,7 @@
         "why": "",
         "avoid": ""
       },
-      "status": "wanted",
+      "status": "acquired",
       "addedAt": "2026-12-25T07:55:21.519Z",
       "source": {
         "provider": "musicbrainz",
@@ -367,64 +367,6 @@
         "url": "https://musicbrainz.org/release/c5a5a13e-0d47-40f6-9e17-04a9c5455038",
         "query": "Imagine dragons",
         "fetchedAt": "2026-12-25T06:59:02.598Z"
-      }
-    },
-    {
-      "id": "0834698a-8dc2-43d4-be25-ff5c12603bc4",
-      "kind": "vinyl",
-      "title": "Evolve",
-      "artist": "Imagine Dragons",
-      "year": 2017,
-      "pressingYear": 2017,
-      "country": "Estados Unidos",
-      "label": "Interscope Records",
-      "catalogNumber": "B0026907-01",
-      "barcode": "602557691733",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/8341c952-694d-4866-870e-df48c9e10f17/front-500",
-      "tracklist": [
-        "I Don’t Know Why",
-        "Whatever It Takes",
-        "Believer",
-        "Walking the Wire",
-        "Rise Up",
-        "I’ll Make It Up to You",
-        "Yesterday",
-        "Mouth of the River",
-        "Thunder",
-        "Start Over",
-        "Dancing in the Dark"
-      ],
-      "disc": {
-        "pattern": "solid",
-        "colors": [
-          "#171614"
-        ],
-        "translucent": false,
-        "labelColor": "#ffffff",
-        "wear": 0
-      },
-      "discPhoto": {
-        "url": "https://coverartarchive.org/release/312643d8-a260-4586-8fce-530dc618bc6d/32328483658-500.jpg",
-        "x": 0.48125,
-        "y": 0.49375,
-        "r": 0.4125,
-        "whole": false
-      },
-      "tierId": "a",
-      "tags": [],
-      "notes": {
-        "why": "",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T07:11:05.852Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "b21fbfc4-5425-4502-bbd3-31f2e8233687",
-        "url": "https://musicbrainz.org/release/b21fbfc4-5425-4502-bbd3-31f2e8233687",
-        "query": "imagine dragons",
-        "fetchedAt": "2026-12-25T07:11:15.017Z"
       }
     },
     {
@@ -800,6 +742,64 @@
         "url": "https://musicbrainz.org/release/571810a7-5fef-470f-8637-e630c0b6db40",
         "query": "Imagine dragons",
         "fetchedAt": "2026-12-25T07:23:45.825Z"
+      }
+    },
+    {
+      "id": "0834698a-8dc2-43d4-be25-ff5c12603bc4",
+      "kind": "vinyl",
+      "title": "Evolve",
+      "artist": "Imagine Dragons",
+      "year": 2017,
+      "pressingYear": 2017,
+      "country": "Estados Unidos",
+      "label": "Interscope Records",
+      "catalogNumber": "B0026907-01",
+      "barcode": "602557691733",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/8341c952-694d-4866-870e-df48c9e10f17/front-500",
+      "tracklist": [
+        "I Don’t Know Why",
+        "Whatever It Takes",
+        "Believer",
+        "Walking the Wire",
+        "Rise Up",
+        "I’ll Make It Up to You",
+        "Yesterday",
+        "Mouth of the River",
+        "Thunder",
+        "Start Over",
+        "Dancing in the Dark"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#ffffff",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/312643d8-a260-4586-8fce-530dc618bc6d/32328483658-500.jpg",
+        "x": 0.48125,
+        "y": 0.49375,
+        "r": 0.4125,
+        "whole": false
+      },
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:11:05.852Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "b21fbfc4-5425-4502-bbd3-31f2e8233687",
+        "url": "https://musicbrainz.org/release/b21fbfc4-5425-4502-bbd3-31f2e8233687",
+        "query": "imagine dragons",
+        "fetchedAt": "2026-12-25T07:11:15.017Z"
       }
     },
     {
@@ -1517,62 +1517,6 @@
       }
     },
     {
-      "id": "97c1fec2-3cc4-4ced-8be4-0ed9974bff53",
-      "kind": "vinyl",
-      "title": "LOOM",
-      "artist": "Imagine Dragons",
-      "year": 2024,
-      "pressingYear": 2024,
-      "country": "Europa",
-      "label": "Interscope Records",
-      "catalogNumber": "00602465590852",
-      "barcode": "602465590852",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/aa61c278-bbe2-4e97-90e7-9b227e0b49d3/front-500",
-      "tracklist": [
-        "Wake Up",
-        "Nice to Meet You",
-        "Eyes Closed",
-        "Take Me to the Beach",
-        "In Your Corner",
-        "Gods Don’t Pray",
-        "Don’t Forget Me",
-        "Kid",
-        "Fire in These Hills"
-      ],
-      "disc": {
-        "pattern": "solid",
-        "colors": [
-          "#2c8a4b"
-        ],
-        "translucent": true,
-        "labelColor": "#df822a",
-        "wear": 0
-      },
-      "discPhoto": {
-        "url": "https://coverartarchive.org/release/f9174cfd-00d8-4d29-895f-641bd4043997/40718657644-500.jpg",
-        "x": 0.5,
-        "y": 0.49375,
-        "r": 0.35,
-        "whole": false
-      },
-      "tierId": "c",
-      "tags": [],
-      "notes": {
-        "why": "",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T08:30:20.876Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "f9174cfd-00d8-4d29-895f-641bd4043997",
-        "url": "https://musicbrainz.org/release/f9174cfd-00d8-4d29-895f-641bd4043997",
-        "query": "loom",
-        "fetchedAt": "2026-12-25T08:30:41.394Z"
-      }
-    },
-    {
       "id": "8de938a0-e97a-4056-a61c-d3b83d109574",
       "kind": "vinyl",
       "title": "The Black Parade",
@@ -1684,6 +1628,122 @@
         "url": "https://musicbrainz.org/release-group/4befb97c-36da-41fe-8aa1-49fb72626ceb",
         "query": "la velocidad de la luz",
         "fetchedAt": "2026-12-25T08:32:33.620Z"
+      }
+    },
+    {
+      "id": "97c1fec2-3cc4-4ced-8be4-0ed9974bff53",
+      "kind": "vinyl",
+      "title": "LOOM",
+      "artist": "Imagine Dragons",
+      "year": 2024,
+      "pressingYear": 2024,
+      "country": "Europa",
+      "label": "Interscope Records",
+      "catalogNumber": "00602465590852",
+      "barcode": "602465590852",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/aa61c278-bbe2-4e97-90e7-9b227e0b49d3/front-500",
+      "tracklist": [
+        "Wake Up",
+        "Nice to Meet You",
+        "Eyes Closed",
+        "Take Me to the Beach",
+        "In Your Corner",
+        "Gods Don’t Pray",
+        "Don’t Forget Me",
+        "Kid",
+        "Fire in These Hills"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#2c8a4b"
+        ],
+        "translucent": true,
+        "labelColor": "#df822a",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/f9174cfd-00d8-4d29-895f-641bd4043997/40718657644-500.jpg",
+        "x": 0.5,
+        "y": 0.49375,
+        "r": 0.35,
+        "whole": false
+      },
+      "tierId": "c",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:30:20.876Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "f9174cfd-00d8-4d29-895f-641bd4043997",
+        "url": "https://musicbrainz.org/release/f9174cfd-00d8-4d29-895f-641bd4043997",
+        "query": "loom",
+        "fetchedAt": "2026-12-25T08:30:41.394Z"
+      }
+    },
+    {
+      "id": "c84bc0ea-06bb-4b02-a440-e2bf95ce75fd",
+      "kind": "vinyl",
+      "title": "Scott Pilgrim vs. The World",
+      "artist": "Various Artists",
+      "year": 2010,
+      "pressingYear": 2010,
+      "country": "Estados Unidos",
+      "label": "ABKCO",
+      "catalogNumber": "0343-1",
+      "barcode": "018771034315",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/d52403d3-9316-4559-a96f-b09627f9d9e8/front-500",
+      "tracklist": [
+        "We Are Sex Bob‐Omb",
+        "Scott Pilgrim",
+        "I Heard Ramona Sing",
+        "By Your Side",
+        "O Katrina!",
+        "I’m So Sad, So Very, Very, Sad",
+        "We Hate You Please Die",
+        "Garbage Truck",
+        "Teenage Dream",
+        "Sleazy Bed Track",
+        "It’s Getting Boring by the Sea",
+        "Black Sheep",
+        "Threshold",
+        "Anthems for a Seventeen Year Old Girl",
+        "Under My Thumb",
+        "Ramona (acoustic version)",
+        "Ramona",
+        "Summertime",
+        "Threshold (8 bit)"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#d33a22",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "acquired",
+      "addedAt": "2026-12-26T20:39:05.654Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "cc93fa5d-065a-45f7-a77e-7c7ebe53d259",
+        "url": "https://musicbrainz.org/release/cc93fa5d-065a-45f7-a77e-7c7ebe53d259",
+        "query": "scott pilgrim",
+        "fetchedAt": "2026-12-26T20:39:19.848Z"
       }
     }
   ]
