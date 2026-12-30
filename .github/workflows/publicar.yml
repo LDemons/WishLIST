@@ -9,11 +9,14 @@ permissions:
   pages: write
   id-token: write
 
-concurrency: pages
+# la más reciente reemplaza a la anterior, aunque esté atascada en la cola
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   publicar:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
