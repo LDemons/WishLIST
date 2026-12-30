@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { readFile, rename, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -11,6 +12,8 @@ function lista(): Plugin {
   return {
     name: 'lista',
     configureServer(server) {
+      // avisar a todas las pestañas: una con la lista vieja borraría lo nuevo al guardar
+      server.watcher.on('all', (_, path) => resolve(path) === resolve(FILE) && server.ws.send('lista'))
       server.middlewares.use('/lista.json', async (req, res) => {
         const reply = (status: number, body = '') => res.writeHead(status, { 'content-type': 'application/json' }).end(body)
         try {

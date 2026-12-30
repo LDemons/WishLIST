@@ -2024,31 +2024,31 @@
       }
     },
     {
-      "id": "84f8e0b4-9808-4e4b-9c75-c409042179d1",
+      "id": "7e2fbe07-dc2d-464f-b98f-b983d3fa90ad",
       "kind": "vinyl",
-      "title": "The Crux Deluxe",
+      "title": "The Crux",
       "artist": "Djo",
       "year": 2025,
-      "pressingYear": 2026,
-      "country": "",
+      "pressingYear": 2025,
+      "country": "Mundial",
       "label": "AWAL Recordings",
-      "catalogNumber": "DJOLP05X",
-      "barcode": "5056167182818",
+      "catalogNumber": "DJOLP05",
+      "barcode": "5056167180821",
       "format": "LP 12\"",
       "cover": "https://coverartarchive.org/release-group/e9e68b97-c02e-4ed1-ac94-4f9369e563ff/front-500",
       "tracklist": [
-        "T. Rex Is Loud",
-        "Love Can't Break the Spell",
-        "Mr. Mountebank",
-        "Carry the Name",
-        "It's Over",
-        "Purgatory Silverstar",
-        "Who You Are",
-        "Grime of the World",
-        "Try Me",
-        "They Don't Know What's Right",
-        "Thich Nhat Hanh",
-        "Awake"
+        "Lonesome Is a State of Mind",
+        "Basic Being Basic",
+        "Link",
+        "Potion",
+        "Delete Ya",
+        "Egg",
+        "Fly",
+        "Charlie’s Garden",
+        "Gap Tooth Smile",
+        "Golden Line",
+        "Back on You",
+        "Crux"
       ],
       "disc": {
         "pattern": "solid",
@@ -2056,7 +2056,7 @@
           "#171614"
         ],
         "translucent": false,
-        "labelColor": "#ed9e54",
+        "labelColor": null,
         "wear": 0
       },
       "discPhoto": null,
@@ -2067,13 +2067,13 @@
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T07:26:28.474Z",
+      "addedAt": "2026-12-30T18:40:58.502Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "be4c38cc-0366-4e09-8d18-4d66b16f7db2",
-        "url": "https://musicbrainz.org/release/be4c38cc-0366-4e09-8d18-4d66b16f7db2",
-        "query": "DJO",
-        "fetchedAt": "2026-12-25T07:26:49.862Z"
+        "externalId": "e9e68b97-c02e-4ed1-ac94-4f9369e563ff",
+        "url": "https://musicbrainz.org/release-group/e9e68b97-c02e-4ed1-ac94-4f9369e563ff",
+        "query": "https://www.discogs.com/es/release/33601368-Djo-The-Crux",
+        "fetchedAt": "2026-12-30T18:40:58.502Z"
       }
     },
     {
@@ -2772,6 +2772,59 @@
         "url": "https://musicbrainz.org/release/a84c04ff-465b-49d2-92de-c99167863fb6",
         "query": "arctic monkeys",
         "fetchedAt": "2026-12-30T18:38:38.859Z"
+      }
+    },
+    {
+      "id": "84f8e0b4-9808-4e4b-9c75-c409042179d1",
+      "kind": "vinyl",
+      "title": "The Crux Deluxe",
+      "artist": "Djo",
+      "year": 2025,
+      "pressingYear": 2026,
+      "country": "",
+      "label": "AWAL Recordings",
+      "catalogNumber": "DJOLP05X",
+      "barcode": "5056167182818",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release/90879c1a-1bfc-4a0c-9772-bd14d8ea5919/front-500",
+      "tracklist": [
+        "T. Rex Is Loud",
+        "Love Can't Break the Spell",
+        "Mr. Mountebank",
+        "Carry the Name",
+        "It's Over",
+        "Purgatory Silverstar",
+        "Who You Are",
+        "Grime of the World",
+        "Try Me",
+        "They Don't Know What's Right",
+        "Thich Nhat Hanh",
+        "Awake"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#ed9e54",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:26:28.474Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "be4c38cc-0366-4e09-8d18-4d66b16f7db2",
+        "url": "https://musicbrainz.org/release/be4c38cc-0366-4e09-8d18-4d66b16f7db2",
+        "query": "DJO",
+        "fetchedAt": "2026-12-25T07:26:49.862Z"
       }
     }
   ]

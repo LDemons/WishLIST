@@ -59,9 +59,13 @@ export function useWishlist() {
   useEffect(() => {
     load()
     if (!OWNER) return
-    // al volver a esta pestaña, adoptar lo que se haya cambiado en otra o a mano
+    // adoptar enseguida lo que se cambie en otra pestaña o a mano; al volver a esta, por si se perdió el aviso
+    import.meta.hot?.on('lista', load)
     window.addEventListener('focus', load)
-    return () => window.removeEventListener('focus', load)
+    return () => {
+      import.meta.hot?.off('lista', load)
+      window.removeEventListener('focus', load)
+    }
   }, [load])
 
   useEffect(() => {
