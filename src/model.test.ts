@@ -49,6 +49,14 @@ test('los álbumes sin el formato pedido salen después, una vez y sin datos de 
   expect(found[1]).toMatchObject({ kind: 'vinyl', albumOnly: true, year: null, country: '', format: 'LP 12"' })
 })
 
+test('el original y su versión deluxe son dos discos, cada uno con su portada', () => {
+  const release = (id: string, title: string, format: string, disambiguation = '') =>
+    ({ id, title, disambiguation, media: [{ format }], 'release-group': { id: 'g', title: 'The Crux' } })
+  const found = toCandidates([release('1', 'The Crux', 'Digital Media', 'deluxe'), release('2', 'The Crux', 'Digital Media'), release('3', 'The Crux Deluxe', '12" Vinyl'), release('4', 'The Crux Deluxe', 'CD')], 'vinyl')
+  expect(found.map((c) => [c.id, c.title, !!c.albumOnly])).toEqual([['3', 'The Crux Deluxe', false], ['2', 'The Crux', true]])
+  expect(found.map((c) => c.thumb)).toEqual(['https://coverartarchive.org/release/3/front-250', 'https://coverartarchive.org/release-group/g/front-250'])
+})
+
 test('junta romaji e inglés y reconoce al artista en los dos alfabetos', () => {
   const release = (id: string, title: string, script: string, language: string | null, format = 'CD', status = 'Official') =>
     ({ id, title, status, media: [{ format }], 'text-representation': { script, language }, 'release-group': { id: 'g' }, 'artist-credit': [{ name: '米津玄師', artist: { name: '米津玄師', 'sort-name': 'Yonezu, Kenshi' } }] })

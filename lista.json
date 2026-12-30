@@ -745,6 +745,63 @@
       }
     },
     {
+      "id": "95da32c8-9def-419b-9a32-e8449d82218e",
+      "kind": "vinyl",
+      "title": "D o n’ t   L a u g h   I t   O f f",
+      "artist": "Hitsujibungaku",
+      "year": 2025,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release/41d6f545-8000-4032-93ab-215c19775ad7/front-500",
+      "tracklist": [
+        "Sonotoki",
+        "itoshiihibi",
+        "Feel",
+        "doll",
+        "Koe",
+        "Haru no Arashi",
+        "Ai ni tsuite",
+        "cure",
+        "tears",
+        "Runner",
+        "Map of the Future 2025",
+        "Burning",
+        "don’t laugh it off anymore",
+        "“Hitsujibungaku US West Coast Tour 2025” Documentary"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#785a7c",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [
+        "favorito"
+      ],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:20:52.673Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "ad42f340-8ee7-4644-8cbe-55a647e0a3ff",
+        "url": "https://musicbrainz.org/release-group/ad42f340-8ee7-4644-8cbe-55a647e0a3ff",
+        "query": "D o n’ t ‌ ‌ ‌L a u g h ‌ ‌ ‌I t ‌ ‌ ‌O f f",
+        "fetchedAt": "2026-12-25T08:20:56.964Z"
+      }
+    },
+    {
       "id": "0834698a-8dc2-43d4-be25-ff5c12603bc4",
       "kind": "vinyl",
       "title": "Evolve",
@@ -1029,32 +1086,362 @@
       }
     },
     {
-      "id": "c9cd0a9b-9385-497c-aeaa-586726d52db9",
+      "id": "1e12d733-fcd1-4f7a-8641-426ca1042390",
       "kind": "vinyl",
-      "title": "DECIDE",
-      "artist": "Djo",
-      "year": 2022,
+      "title": "The New Abnormal",
+      "artist": "The Strokes",
+      "year": 2020,
+      "pressingYear": 2020,
+      "country": "Estados Unidos",
+      "label": "Cult Records",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/43ca5aa6-92de-47e9-8f0b-9112e4881426/front-500",
+      "tracklist": [
+        "The Adults Are Talking",
+        "Selfless",
+        "Brooklyn Bridge to Chorus",
+        "Bad Decisions",
+        "Eternal Summer",
+        "At the Door",
+        "Why Are Sundays So Depressing",
+        "Not the Same Anymore",
+        "Ode to the Mets",
+        "The Adults Are Talking",
+        "Selfless",
+        "Brooklyn Bridge to Chorus",
+        "Bad Decisions",
+        "Eternal Summer",
+        "At the Door",
+        "Why Are Sundays So Depressing",
+        "Not the Same Anymore",
+        "Ode to the Mets"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#fdb618",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/84287ade-2873-46c6-b276-5aea0f1ae290/25865722055-500.jpg",
+        "x": 0.55,
+        "y": 0.5,
+        "r": 0.3125,
+        "whole": true
+      },
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T13:27:17.190Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "84287ade-2873-46c6-b276-5aea0f1ae290",
+        "url": "https://musicbrainz.org/release/84287ade-2873-46c6-b276-5aea0f1ae290",
+        "query": "the strokes",
+        "fetchedAt": "2026-12-30T13:27:36.471Z"
+      }
+    },
+    {
+      "id": "5874783e-b601-4ab7-ac7c-218a1f59b7f7",
+      "kind": "vinyl",
+      "title": "Comedown Machine",
+      "artist": "The Strokes",
+      "year": 2013,
+      "pressingYear": 2013,
+      "country": "Reino Unido",
+      "label": "Rough Trade",
+      "catalogNumber": "RTRADLP730",
+      "barcode": "883870073011",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/461e255f-b56e-4788-b989-8ff610242b94/front-500",
+      "tracklist": [
+        "Tap Out",
+        "All the Time",
+        "One Way Trigger",
+        "Welcome to Japan",
+        "80s Comedown Machine",
+        "50/50",
+        "Slow Animals",
+        "Partners in Crime",
+        "Chances",
+        "Happy Ending",
+        "Call It Fate, Call It Karma"
+      ],
+      "disc": {
+        "pattern": "splatter",
+        "colors": [
+          "#d71d1d",
+          "#d2b99a"
+        ],
+        "translucent": false,
+        "labelColor": "#f02424",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T15:44:20.236Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "d744a2c1-7fba-4c8d-8e04-16896fa166f0",
+        "url": "https://musicbrainz.org/release/d744a2c1-7fba-4c8d-8e04-16896fa166f0",
+        "query": "the strokes",
+        "fetchedAt": "2026-12-30T15:44:26.363Z"
+      }
+    },
+    {
+      "id": "7abcb163-384c-49e6-90fe-dccd0cecef84",
+      "kind": "vinyl",
+      "title": "Angles",
+      "artist": "The Strokes",
+      "year": 2011,
+      "pressingYear": 2011,
+      "country": "Estados Unidos",
+      "label": "RCA",
+      "catalogNumber": "88697-53472-1",
+      "barcode": "886975347216",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/82534223-127b-489c-9e52-45091d425208/front-500",
+      "tracklist": [
+        "Machu Picchu",
+        "Under Cover of Darkness",
+        "Two Kinds of Happiness",
+        "You’re So Right",
+        "Taken for a Fool",
+        "Games",
+        "Call Me Back",
+        "Gratisfaction",
+        "Metabolism",
+        "Life Is Simple in the Moonlight"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#be4781",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T13:28:19.065Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "4a341b80-3553-3333-a609-4b1baebf8b7f",
+        "url": "https://musicbrainz.org/release/4a341b80-3553-3333-a609-4b1baebf8b7f",
+        "query": "the strokes",
+        "fetchedAt": "2026-12-30T13:28:22.453Z"
+      }
+    },
+    {
+      "id": "69997ba8-ad56-4806-a845-329713a1eae5",
+      "kind": "vinyl",
+      "title": "Apocalipsis zombi",
+      "artist": "El Cuarteto de Nos",
+      "year": 2017,
       "pressingYear": null,
       "country": "",
       "label": "",
       "catalogNumber": "",
       "barcode": "",
       "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56/front-500",
+      "cover": "https://coverartarchive.org/release-group/c0d6098c-7a8a-4500-9867-c794bd50cc54/front-500",
       "tracklist": [
-        "Runner",
-        "Gloom",
-        "Half Life",
-        "Fool",
-        "On and On",
-        "End of Beginning",
-        "I Want Your Video",
-        "Climax",
-        "Change",
-        "Is That All It Takes",
-        "Go for It",
-        "Figure You Out",
-        "Slither"
+        "Apocalipsis zombi",
+        "Invisible",
+        "El innombrable",
+        "Calma Vladimir",
+        "Gaucho Power",
+        "Mirada de nylon",
+        "Hola karma",
+        "La bestia",
+        "Nombres",
+        "El rey y el as"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#f25d23"
+        ],
+        "translucent": false,
+        "labelColor": "#a0a1a4",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T16:00:11.960Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "c0d6098c-7a8a-4500-9867-c794bd50cc54",
+        "url": "https://musicbrainz.org/release-group/c0d6098c-7a8a-4500-9867-c794bd50cc54",
+        "query": "cuarteto de nos",
+        "fetchedAt": "2026-12-30T16:00:35.100Z"
+      }
+    },
+    {
+      "id": "0c5e80e0-c88e-4bcc-b92e-9a9f5aff3897",
+      "kind": "vinyl",
+      "title": "Raro20",
+      "artist": "El Cuarteto de Nos",
+      "year": 2006,
+      "pressingYear": 2026,
+      "country": "",
+      "label": "Porfiado Records",
+      "catalogNumber": "CDN-RR-XX",
+      "barcode": "0762083401081",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/b456b698-ba18-30e1-8f4e-3585b7d57241/front-500",
+      "tracklist": [
+        "Nada es gratis en la vida",
+        "Hoy estoy raro",
+        "Así soy yo",
+        "Yendo a la casa de Damián",
+        "Pobre papá",
+        "Ya no sé que hacer conmigo",
+        "Natural",
+        "Invierno del 92",
+        "El karaoke de mi noviecita",
+        "Me hace bien, me hace mal",
+        "Pueblo podrido",
+        "Autos nuevos",
+        "Yendo a la casa de Damián",
+        "Ya no sé que hacer conmigo"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#9ab8b8"
+        ],
+        "translucent": false,
+        "labelColor": "#2e2e2e",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/e693c0d8-ed2f-4249-a9d1-94587107bb48/46828472752-500.jpg",
+        "x": 0.4936708860759494,
+        "y": 0.5,
+        "r": 0.48987341772151904,
+        "whole": true
+      },
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T15:52:13.658Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "e693c0d8-ed2f-4249-a9d1-94587107bb48",
+        "url": "https://musicbrainz.org/release/e693c0d8-ed2f-4249-a9d1-94587107bb48",
+        "query": "cuarteto de nos",
+        "fetchedAt": "2026-12-30T15:52:19.741Z"
+      }
+    },
+    {
+      "id": "4d9b7d7e-4a13-4fa8-ba36-4c5fb5ae8fa8",
+      "kind": "vinyl",
+      "title": "Jueves",
+      "artist": "El Cuarteto de Nos",
+      "year": 2019,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/88b70131-ef75-4218-90db-e2367e26d92d/front-500",
+      "tracklist": [
+        "Mario Neta",
+        "Punta Cana",
+        "Anónimo",
+        "Hombre con alas",
+        "Tiburones en el bosque",
+        "Que empiece el juego",
+        "Llegó papá",
+        "Contrapunto para humano y computadora",
+        "Fallaste Nostradamus"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#615c72"
+        ],
+        "translucent": false,
+        "labelColor": "#2e2e2e",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T16:09:20.675Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "88b70131-ef75-4218-90db-e2367e26d92d",
+        "url": "https://musicbrainz.org/release-group/88b70131-ef75-4218-90db-e2367e26d92d",
+        "query": "cuarteto de nos",
+        "fetchedAt": "2026-12-30T16:09:35.992Z"
+      }
+    },
+    {
+      "id": "ea50258d-b8d2-4c57-bf69-fff01dfa3ba1",
+      "kind": "vinyl",
+      "title": "Bipolar",
+      "artist": "El Cuarteto de Nos",
+      "year": 2009,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/e5bc4fc6-e357-471d-ad1a-d0a8e5ca022e/front-500",
+      "tracklist": [
+        "Bipolar",
+        "Miguel gritar",
+        "El hijo de Hernández",
+        "Malherido",
+        "Nada me da satisfacción",
+        "Mi lista negra",
+        "Doble identidad",
+        "Mírenme",
+        "Primavera",
+        "Razones",
+        "Me amo",
+        "Breve descripción de mi persona"
       ],
       "disc": {
         "pattern": "solid",
@@ -1073,41 +1460,171 @@
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T07:25:56.597Z",
+      "addedAt": "2026-12-30T16:01:32.233Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "de1ae079-0167-4ea4-96c9-a7a109ba1a56",
-        "url": "https://musicbrainz.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56",
-        "query": "DJO",
-        "fetchedAt": "2026-12-25T07:26:00.310Z"
+        "externalId": "e5bc4fc6-e357-471d-ad1a-d0a8e5ca022e",
+        "url": "https://musicbrainz.org/release-group/e5bc4fc6-e357-471d-ad1a-d0a8e5ca022e",
+        "query": "cuarteto de nos",
+        "fetchedAt": "2026-12-30T16:01:54.646Z"
       }
     },
     {
-      "id": "84f8e0b4-9808-4e4b-9c75-c409042179d1",
-      "kind": "vinyl",
-      "title": "The Crux Deluxe",
-      "artist": "Djo",
-      "year": 2025,
-      "pressingYear": 2026,
+      "id": "30f29850-94e4-47f2-b577-5fbac251f867",
+      "kind": "cd",
+      "title": "Algo tiene que cambiar",
+      "artist": "Alan Sutton y Las Criaturitas de la Ansiedad",
+      "year": 2023,
+      "pressingYear": null,
       "country": "",
-      "label": "AWAL Recordings",
-      "catalogNumber": "DJOLP05X",
-      "barcode": "5056167182818",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/e9e68b97-c02e-4ed1-ac94-4f9369e563ff/front-500",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "CD",
+      "cover": "https://coverartarchive.org/release-group/81d859aa-74da-48ec-a742-acaa006a3eb9/front-500",
       "tracklist": [
-        "T. Rex Is Loud",
-        "Love Can't Break the Spell",
-        "Mr. Mountebank",
-        "Carry the Name",
-        "It's Over",
-        "Purgatory Silverstar",
-        "Who You Are",
-        "Grime of the World",
-        "Try Me",
-        "They Don't Know What's Right",
-        "Thich Nhat Hanh",
-        "Awake"
+        "Algo tiene que cambiar",
+        "Tutank’mon",
+        "El monstruo del sofá",
+        "Bonsai",
+        "Más sencillo",
+        "El mundo siempre estuvo dividido en dos",
+        "Casi 30",
+        "Cultura porno Disney",
+        "No tengo hambre, tengo ansiedad",
+        "La mochila del mundo",
+        "Sigo intentando",
+        "Canción de Julia",
+        "Un día a la vez + 135",
+        "Algo nuevo"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#d0c8cf"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [
+        "favorito"
+      ],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T15:51:39.552Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "81d859aa-74da-48ec-a742-acaa006a3eb9",
+        "url": "https://musicbrainz.org/release-group/81d859aa-74da-48ec-a742-acaa006a3eb9",
+        "query": "alan sutton",
+        "fetchedAt": "2026-12-30T15:51:42.505Z"
+      }
+    },
+    {
+      "id": "fff03c9f-41db-43d5-8d94-722db6e2295a",
+      "kind": "vinyl",
+      "title": "Californication",
+      "artist": "Red Hot Chili Peppers",
+      "year": 1999,
+      "pressingYear": 2012,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "9 47386-1",
+      "barcode": "0093624738619",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/ca5dfcc3-83fb-3eee-9061-c27296b77b2c/front-500",
+      "tracklist": [
+        "Around the World",
+        "Parallel Universe",
+        "Scar Tissue",
+        "Otherside",
+        "Get on Top",
+        "Californication",
+        "Easily",
+        "Porcelain",
+        "Emit Remmus",
+        "I Like Dirt",
+        "This Velvet Glove",
+        "Savior",
+        "Purple Stain",
+        "Right on Time",
+        "Road Trippin’"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#1a4fcb"
+        ],
+        "translucent": false,
+        "labelColor": "#df3a3a",
+        "wear": 0
+      },
+      "disc2": {
+        "pattern": "solid",
+        "colors": [
+          "#ff0000"
+        ],
+        "translucent": false,
+        "labelColor": "#3a5bdf",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/b5251d00-c9c7-4743-92af-244cf28bc6e4/28059072266-500.jpg",
+        "x": 0.5062893081761006,
+        "y": 0.4968553459119497,
+        "r": 0.49496855345911944,
+        "whole": false
+      },
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T08:24:23.200Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "b5251d00-c9c7-4743-92af-244cf28bc6e4",
+        "url": "https://musicbrainz.org/release/b5251d00-c9c7-4743-92af-244cf28bc6e4",
+        "query": "californication",
+        "fetchedAt": "2026-12-25T08:25:14.978Z"
+      }
+    },
+    {
+      "id": "bf3c005d-d78d-472a-801c-1d67a5da176a",
+      "kind": "vinyl",
+      "title": "I’m With You",
+      "artist": "Red Hot Chili Peppers",
+      "year": 2011,
+      "pressingYear": 2011,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "528134-1",
+      "barcode": "093624956464",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/c9ffebc3-0e00-4ba7-bef6-980c98d623b6/front-500",
+      "tracklist": [
+        "Monarchy of Roses",
+        "Factory of Faith",
+        "Brendan’s Death Song",
+        "Ethiopia",
+        "Annie Wants a Baby",
+        "Look Around",
+        "The Adventures of Rain Dance Maggie",
+        "Did I Let You Know",
+        "Goodbye Hooray",
+        "Happiness Loves Company",
+        "Police Station",
+        "Even You Brutus?",
+        "Meet Me at the Corner",
+        "Dance, Dance, Dance"
       ],
       "disc": {
         "pattern": "solid",
@@ -1115,7 +1632,7 @@
           "#171614"
         ],
         "translucent": false,
-        "labelColor": "#ed9e54",
+        "labelColor": null,
         "wear": 0
       },
       "discPhoto": null,
@@ -1126,13 +1643,70 @@
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T07:26:28.474Z",
+      "addedAt": "2026-12-25T08:27:53.860Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "be4c38cc-0366-4e09-8d18-4d66b16f7db2",
-        "url": "https://musicbrainz.org/release/be4c38cc-0366-4e09-8d18-4d66b16f7db2",
-        "query": "DJO",
-        "fetchedAt": "2026-12-25T07:26:49.862Z"
+        "externalId": "1913928d-2516-4a0a-8095-9f9e5747fe58",
+        "url": "https://musicbrainz.org/release/1913928d-2516-4a0a-8095-9f9e5747fe58",
+        "query": "i'm with you",
+        "fetchedAt": "2026-12-25T08:28:11.223Z"
+      }
+    },
+    {
+      "id": "d5fa3bd1-5daa-4be7-b379-c387c6e96f4e",
+      "kind": "vinyl",
+      "title": "By the Way",
+      "artist": "Red Hot Chili Peppers",
+      "year": 2002,
+      "pressingYear": 2002,
+      "country": "Estados Unidos",
+      "label": "Warner Bros. Records",
+      "catalogNumber": "9 48140-1",
+      "barcode": "",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/bbf6eaa8-1340-35c8-9599-34056896ebab/front-500",
+      "tracklist": [
+        "By the Way",
+        "Universally Speaking",
+        "This Is the Place",
+        "Dosed",
+        "Don’t Forget Me",
+        "The Zephyr Song",
+        "Can’t Stop",
+        "I Could Die for You",
+        "Midnight",
+        "Throw Away Your Television",
+        "Cabron",
+        "Tear",
+        "On Mercury",
+        "Minor Thing",
+        "Warm Tape",
+        "Venice Queen"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#d6d2d3",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T15:45:50.327Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "f194d9b3-0c4b-447a-82c7-dfb7ebe5ad3d",
+        "url": "https://musicbrainz.org/release/f194d9b3-0c4b-447a-82c7-dfb7ebe5ad3d",
+        "query": "by the way",
+        "fetchedAt": "2026-12-30T15:45:58.146Z"
       }
     },
     {
@@ -1334,161 +1908,94 @@
       }
     },
     {
-      "id": "95da32c8-9def-419b-9a32-e8449d82218e",
+      "id": "97c1fec2-3cc4-4ced-8be4-0ed9974bff53",
       "kind": "vinyl",
-      "title": "D o n’ t   L a u g h   I t   O f f",
-      "artist": "Hitsujibungaku",
-      "year": 2025,
-      "pressingYear": null,
-      "country": "",
-      "label": "",
-      "catalogNumber": "",
-      "barcode": "",
+      "title": "LOOM",
+      "artist": "Imagine Dragons",
+      "year": 2024,
+      "pressingYear": 2024,
+      "country": "Europa",
+      "label": "Interscope Records",
+      "catalogNumber": "00602465590852",
+      "barcode": "602465590852",
       "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release/41d6f545-8000-4032-93ab-215c19775ad7/front-500",
+      "cover": "https://coverartarchive.org/release-group/aa61c278-bbe2-4e97-90e7-9b227e0b49d3/front-500",
       "tracklist": [
-        "Sonotoki",
-        "itoshiihibi",
-        "Feel",
-        "doll",
-        "Koe",
-        "Haru no Arashi",
-        "Ai ni tsuite",
-        "cure",
-        "tears",
-        "Runner",
-        "Map of the Future 2025",
-        "Burning",
-        "don’t laugh it off anymore",
-        "“Hitsujibungaku US West Coast Tour 2025” Documentary"
+        "Wake Up",
+        "Nice to Meet You",
+        "Eyes Closed",
+        "Take Me to the Beach",
+        "In Your Corner",
+        "Gods Don’t Pray",
+        "Don’t Forget Me",
+        "Kid",
+        "Fire in These Hills"
       ],
       "disc": {
         "pattern": "solid",
         "colors": [
-          "#171614"
+          "#2c8a4b"
         ],
-        "translucent": false,
-        "labelColor": "#785a7c",
-        "wear": 0
-      },
-      "discPhoto": null,
-      "tierId": "s",
-      "tags": [
-        "favorito"
-      ],
-      "notes": {
-        "why": "",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T08:20:52.673Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "ad42f340-8ee7-4644-8cbe-55a647e0a3ff",
-        "url": "https://musicbrainz.org/release-group/ad42f340-8ee7-4644-8cbe-55a647e0a3ff",
-        "query": "D o n’ t ‌ ‌ ‌L a u g h ‌ ‌ ‌I t ‌ ‌ ‌O f f",
-        "fetchedAt": "2026-12-25T08:20:56.964Z"
-      }
-    },
-    {
-      "id": "fff03c9f-41db-43d5-8d94-722db6e2295a",
-      "kind": "vinyl",
-      "title": "Californication",
-      "artist": "Red Hot Chili Peppers",
-      "year": 1999,
-      "pressingYear": 2012,
-      "country": "Estados Unidos",
-      "label": "Warner Bros. Records",
-      "catalogNumber": "9 47386-1",
-      "barcode": "0093624738619",
-      "format": "2×LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/ca5dfcc3-83fb-3eee-9061-c27296b77b2c/front-500",
-      "tracklist": [
-        "Around the World",
-        "Parallel Universe",
-        "Scar Tissue",
-        "Otherside",
-        "Get on Top",
-        "Californication",
-        "Easily",
-        "Porcelain",
-        "Emit Remmus",
-        "I Like Dirt",
-        "This Velvet Glove",
-        "Savior",
-        "Purple Stain",
-        "Right on Time",
-        "Road Trippin’"
-      ],
-      "disc": {
-        "pattern": "solid",
-        "colors": [
-          "#1a4fcb"
-        ],
-        "translucent": false,
-        "labelColor": "#df3a3a",
-        "wear": 0
-      },
-      "disc2": {
-        "pattern": "solid",
-        "colors": [
-          "#ff0000"
-        ],
-        "translucent": false,
-        "labelColor": "#3a5bdf",
+        "translucent": true,
+        "labelColor": "#df822a",
         "wear": 0
       },
       "discPhoto": {
-        "url": "https://coverartarchive.org/release/b5251d00-c9c7-4743-92af-244cf28bc6e4/28059072266-500.jpg",
-        "x": 0.5062893081761006,
-        "y": 0.4968553459119497,
-        "r": 0.49496855345911944,
+        "url": "https://coverartarchive.org/release/f9174cfd-00d8-4d29-895f-641bd4043997/40718657644-500.jpg",
+        "x": 0.5,
+        "y": 0.49375,
+        "r": 0.35,
         "whole": false
       },
-      "tierId": "b",
+      "tierId": "c",
       "tags": [],
       "notes": {
         "why": "",
         "avoid": ""
       },
       "status": "wanted",
-      "addedAt": "2026-12-25T08:24:23.200Z",
+      "addedAt": "2026-12-25T08:30:20.876Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "b5251d00-c9c7-4743-92af-244cf28bc6e4",
-        "url": "https://musicbrainz.org/release/b5251d00-c9c7-4743-92af-244cf28bc6e4",
-        "query": "californication",
-        "fetchedAt": "2026-12-25T08:25:14.978Z"
+        "externalId": "f9174cfd-00d8-4d29-895f-641bd4043997",
+        "url": "https://musicbrainz.org/release/f9174cfd-00d8-4d29-895f-641bd4043997",
+        "query": "loom",
+        "fetchedAt": "2026-12-25T08:30:41.394Z"
       }
     },
     {
-      "id": "bf3c005d-d78d-472a-801c-1d67a5da176a",
+      "id": "c84bc0ea-06bb-4b02-a440-e2bf95ce75fd",
       "kind": "vinyl",
-      "title": "I’m With You",
-      "artist": "Red Hot Chili Peppers",
-      "year": 2011,
-      "pressingYear": 2011,
+      "title": "Scott Pilgrim vs. The World",
+      "artist": "Various Artists",
+      "year": 2010,
+      "pressingYear": 2010,
       "country": "Estados Unidos",
-      "label": "Warner Bros. Records",
-      "catalogNumber": "528134-1",
-      "barcode": "093624956464",
-      "format": "2×LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/c9ffebc3-0e00-4ba7-bef6-980c98d623b6/front-500",
+      "label": "ABKCO",
+      "catalogNumber": "0343-1",
+      "barcode": "018771034315",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/d52403d3-9316-4559-a96f-b09627f9d9e8/front-500",
       "tracklist": [
-        "Monarchy of Roses",
-        "Factory of Faith",
-        "Brendan’s Death Song",
-        "Ethiopia",
-        "Annie Wants a Baby",
-        "Look Around",
-        "The Adventures of Rain Dance Maggie",
-        "Did I Let You Know",
-        "Goodbye Hooray",
-        "Happiness Loves Company",
-        "Police Station",
-        "Even You Brutus?",
-        "Meet Me at the Corner",
-        "Dance, Dance, Dance"
+        "We Are Sex Bob‐Omb",
+        "Scott Pilgrim",
+        "I Heard Ramona Sing",
+        "By Your Side",
+        "O Katrina!",
+        "I’m So Sad, So Very, Very, Sad",
+        "We Hate You Please Die",
+        "Garbage Truck",
+        "Teenage Dream",
+        "Sleazy Bed Track",
+        "It’s Getting Boring by the Sea",
+        "Black Sheep",
+        "Threshold",
+        "Anthems for a Seventeen Year Old Girl",
+        "Under My Thumb",
+        "Ramona (acoustic version)",
+        "Ramona",
+        "Summertime",
+        "Threshold (8 bit)"
       ],
       "disc": {
         "pattern": "solid",
@@ -1496,7 +2003,7 @@
           "#171614"
         ],
         "translucent": false,
-        "labelColor": null,
+        "labelColor": "#d33a22",
         "wear": 0
       },
       "discPhoto": null,
@@ -1506,14 +2013,67 @@
         "why": "",
         "avoid": ""
       },
-      "status": "wanted",
-      "addedAt": "2026-12-25T08:27:53.860Z",
+      "status": "acquired",
+      "addedAt": "2026-12-26T20:39:05.654Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "1913928d-2516-4a0a-8095-9f9e5747fe58",
-        "url": "https://musicbrainz.org/release/1913928d-2516-4a0a-8095-9f9e5747fe58",
-        "query": "i'm with you",
-        "fetchedAt": "2026-12-25T08:28:11.223Z"
+        "externalId": "cc93fa5d-065a-45f7-a77e-7c7ebe53d259",
+        "url": "https://musicbrainz.org/release/cc93fa5d-065a-45f7-a77e-7c7ebe53d259",
+        "query": "scott pilgrim",
+        "fetchedAt": "2026-12-26T20:39:19.848Z"
+      }
+    },
+    {
+      "id": "84f8e0b4-9808-4e4b-9c75-c409042179d1",
+      "kind": "vinyl",
+      "title": "The Crux Deluxe",
+      "artist": "Djo",
+      "year": 2025,
+      "pressingYear": 2026,
+      "country": "",
+      "label": "AWAL Recordings",
+      "catalogNumber": "DJOLP05X",
+      "barcode": "5056167182818",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/e9e68b97-c02e-4ed1-ac94-4f9369e563ff/front-500",
+      "tracklist": [
+        "T. Rex Is Loud",
+        "Love Can't Break the Spell",
+        "Mr. Mountebank",
+        "Carry the Name",
+        "It's Over",
+        "Purgatory Silverstar",
+        "Who You Are",
+        "Grime of the World",
+        "Try Me",
+        "They Don't Know What's Right",
+        "Thich Nhat Hanh",
+        "Awake"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#ed9e54",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:26:28.474Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "be4c38cc-0366-4e09-8d18-4d66b16f7db2",
+        "url": "https://musicbrainz.org/release/be4c38cc-0366-4e09-8d18-4d66b16f7db2",
+        "query": "DJO",
+        "fetchedAt": "2026-12-25T07:26:49.862Z"
       }
     },
     {
@@ -1631,94 +2191,29 @@
       }
     },
     {
-      "id": "97c1fec2-3cc4-4ced-8be4-0ed9974bff53",
+      "id": "4f99c97c-5577-4f08-a1b4-6529fcb11145",
       "kind": "vinyl",
-      "title": "LOOM",
-      "artist": "Imagine Dragons",
-      "year": 2024,
-      "pressingYear": 2024,
-      "country": "Europa",
-      "label": "Interscope Records",
-      "catalogNumber": "00602465590852",
-      "barcode": "602465590852",
+      "title": "BOUNCE INTO THE MUSIC",
+      "artist": "SIAMÉS",
+      "year": 2016,
+      "pressingYear": 2019,
+      "country": "Mundial",
+      "label": "Diggers Factory",
+      "catalogNumber": "226073",
+      "barcode": "",
       "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/aa61c278-bbe2-4e97-90e7-9b227e0b49d3/front-500",
+      "cover": "https://coverartarchive.org/release-group/e87eed3a-96b7-4f01-b31c-a6756ec66dc9/front-500",
       "tracklist": [
-        "Wake Up",
-        "Nice to Meet You",
-        "Eyes Closed",
-        "Take Me to the Beach",
-        "In Your Corner",
-        "Gods Don’t Pray",
-        "Don’t Forget Me",
-        "Kid",
-        "Fire in These Hills"
-      ],
-      "disc": {
-        "pattern": "solid",
-        "colors": [
-          "#2c8a4b"
-        ],
-        "translucent": true,
-        "labelColor": "#df822a",
-        "wear": 0
-      },
-      "discPhoto": {
-        "url": "https://coverartarchive.org/release/f9174cfd-00d8-4d29-895f-641bd4043997/40718657644-500.jpg",
-        "x": 0.5,
-        "y": 0.49375,
-        "r": 0.35,
-        "whole": false
-      },
-      "tierId": "c",
-      "tags": [],
-      "notes": {
-        "why": "",
-        "avoid": ""
-      },
-      "status": "wanted",
-      "addedAt": "2026-12-25T08:30:20.876Z",
-      "source": {
-        "provider": "musicbrainz",
-        "externalId": "f9174cfd-00d8-4d29-895f-641bd4043997",
-        "url": "https://musicbrainz.org/release/f9174cfd-00d8-4d29-895f-641bd4043997",
-        "query": "loom",
-        "fetchedAt": "2026-12-25T08:30:41.394Z"
-      }
-    },
-    {
-      "id": "c84bc0ea-06bb-4b02-a440-e2bf95ce75fd",
-      "kind": "vinyl",
-      "title": "Scott Pilgrim vs. The World",
-      "artist": "Various Artists",
-      "year": 2010,
-      "pressingYear": 2010,
-      "country": "Estados Unidos",
-      "label": "ABKCO",
-      "catalogNumber": "0343-1",
-      "barcode": "018771034315",
-      "format": "LP 12\"",
-      "cover": "https://coverartarchive.org/release-group/d52403d3-9316-4559-a96f-b09627f9d9e8/front-500",
-      "tracklist": [
-        "We Are Sex Bob‐Omb",
-        "Scott Pilgrim",
-        "I Heard Ramona Sing",
-        "By Your Side",
-        "O Katrina!",
-        "I’m So Sad, So Very, Very, Sad",
-        "We Hate You Please Die",
-        "Garbage Truck",
-        "Teenage Dream",
-        "Sleazy Bed Track",
-        "It’s Getting Boring by the Sea",
-        "Black Sheep",
-        "Threshold",
-        "Anthems for a Seventeen Year Old Girl",
-        "Under My Thumb",
-        "Ramona (acoustic version)",
-        "Ramona",
-        "Summertime",
-        "Threshold (8 bit)"
+        "B.I.T.M.",
+        "The Wolf",
+        "Firestorm",
+        "Mr. Fear",
+        "Stronger",
+        "Used to Be",
+        "As You Get High",
+        "The Cave",
+        "No Honey",
+        "Gimme Some Sweet"
       ],
       "disc": {
         "pattern": "solid",
@@ -1726,7 +2221,7 @@
           "#171614"
         ],
         "translucent": false,
-        "labelColor": "#d33a22",
+        "labelColor": "#964d3e",
         "wear": 0
       },
       "discPhoto": null,
@@ -1736,14 +2231,547 @@
         "why": "",
         "avoid": ""
       },
-      "status": "acquired",
-      "addedAt": "2026-12-26T20:39:05.654Z",
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:31:10.816Z",
       "source": {
         "provider": "musicbrainz",
-        "externalId": "cc93fa5d-065a-45f7-a77e-7c7ebe53d259",
-        "url": "https://musicbrainz.org/release/cc93fa5d-065a-45f7-a77e-7c7ebe53d259",
-        "query": "scott pilgrim",
-        "fetchedAt": "2026-12-26T20:39:19.848Z"
+        "externalId": "9d368385-7877-4457-b71f-40c59c63d657",
+        "url": "https://musicbrainz.org/release/9d368385-7877-4457-b71f-40c59c63d657",
+        "query": "siames",
+        "fetchedAt": "2026-12-30T18:31:14.449Z"
+      }
+    },
+    {
+      "id": "6175b8f7-367e-4c66-85be-1516c897e535",
+      "kind": "vinyl",
+      "title": "Mercury – Act 1",
+      "artist": "Imagine Dragons",
+      "year": 2021,
+      "pressingYear": 2021,
+      "country": "Europa",
+      "label": "Interscope Records",
+      "catalogNumber": "00602438534272",
+      "barcode": "602438534272",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/9ce73eb5-8929-4934-9cb9-6d386c92762e/front-500",
+      "tracklist": [
+        "My Life",
+        "Lonely",
+        "Wrecked",
+        "Monday",
+        "#1",
+        "Easy Come Easy Go",
+        "Giants",
+        "It’s Ok",
+        "Dull Knives",
+        "Follow You",
+        "Cutthroat",
+        "No Time for Toxic People",
+        "One Day"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#dcb974",
+        "wear": 0
+      },
+      "discPhoto": {
+        "url": "https://coverartarchive.org/release/6a10066a-f08a-42a9-8f1f-e989ddcd0f7f/31115355313-500.jpg",
+        "x": 0.5,
+        "y": 0.4875,
+        "r": 0.44375,
+        "whole": false
+      },
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:26:50.435Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "6a10066a-f08a-42a9-8f1f-e989ddcd0f7f",
+        "url": "https://musicbrainz.org/release/6a10066a-f08a-42a9-8f1f-e989ddcd0f7f",
+        "query": "imagine dragons",
+        "fetchedAt": "2026-12-30T18:26:58.445Z"
+      }
+    },
+    {
+      "id": "497bbd4f-2aff-4e52-813a-43ca315d561b",
+      "kind": "vinyl",
+      "title": "Mercury – Act 2",
+      "artist": "Imagine Dragons",
+      "year": 2022,
+      "pressingYear": 2022,
+      "country": "Europa",
+      "label": "Interscope Records",
+      "catalogNumber": "00602448144812",
+      "barcode": "602448144812",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/db697b53-8cf3-4584-a7b5-328496c36d74/front-500",
+      "tracklist": [
+        "Bones",
+        "Symphony",
+        "Sharks",
+        "I Don't Like Myself",
+        "Blur",
+        "Higher Ground",
+        "Crushed",
+        "Take It Easy",
+        "Waves",
+        "I'm Happy",
+        "Ferris Wheel",
+        "Peace of Mind",
+        "Sirens",
+        "Tied",
+        "Younger",
+        "I Wish",
+        "Continual",
+        "They Don't Know You Like I Do",
+        "Enemy (With JID)"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#b7271f",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:26:12.287Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "9cabe156-7183-44a7-8ad7-77cfd147521d",
+        "url": "https://musicbrainz.org/release/9cabe156-7183-44a7-8ad7-77cfd147521d",
+        "query": "imagine dragons",
+        "fetchedAt": "2026-12-30T18:26:18.650Z"
+      }
+    },
+    {
+      "id": "d8bbf0c8-2524-4cf3-81f7-6621b76c239c",
+      "kind": "vinyl",
+      "title": "Lámina Once",
+      "artist": "El Cuarteto De Nos",
+      "year": 2022,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/d931593a-20ff-4a62-82b0-a7b5b4f2079d/front-500",
+      "tracklist": [
+        "Flan",
+        "Rorschach",
+        "Frankenstein Posmo",
+        "Maldito Show",
+        "Chivo Expiatorio",
+        "Fiesta en lo del Dr. Hermes",
+        "El Cinturón Gris",
+        "La Ciudad Sin Alma"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T16:23:33.513Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "d931593a-20ff-4a62-82b0-a7b5b4f2079d",
+        "url": "https://musicbrainz.org/release-group/d931593a-20ff-4a62-82b0-a7b5b4f2079d",
+        "query": "cuarteto de nos",
+        "fetchedAt": "2026-12-30T16:23:58.782Z"
+      }
+    },
+    {
+      "id": "d83b4f37-9a53-4d1f-99d7-dcf08d6b224c",
+      "kind": "vinyl",
+      "title": "Minecraft – Volume Alpha",
+      "artist": "C418",
+      "year": 2011,
+      "pressingYear": 2024,
+      "country": "Mundial",
+      "label": "Ghostly International",
+      "catalogNumber": "GI-243 LP",
+      "barcode": "804297824338",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/7f4856cd-f078-4c0d-aef7-48474d8fa890/front-500",
+      "tracklist": [
+        "Subwoofer Lullaby",
+        "Living Mice",
+        "Moog City",
+        "Haggstrom",
+        "Minecraft",
+        "Clark",
+        "Mice on Venus",
+        "Dry Hands",
+        "Wet Hands",
+        "Sweden",
+        "Cat",
+        "Danny"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#2c8a4b"
+        ],
+        "translucent": true,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:23:40.058Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "3dfc484d-07c6-4529-b1b6-09123e4f9e55",
+        "url": "https://musicbrainz.org/release/3dfc484d-07c6-4529-b1b6-09123e4f9e55",
+        "query": "C418",
+        "fetchedAt": "2026-12-30T18:23:52.563Z"
+      }
+    },
+    {
+      "id": "e61fbf6e-c956-444f-abbb-e05049a8823b",
+      "kind": "vinyl",
+      "title": "Minecraft - Volume Beta",
+      "artist": "C418",
+      "year": 2013,
+      "pressingYear": 2020,
+      "country": "Mundial",
+      "label": "Ghostly International",
+      "catalogNumber": "GI-360LP",
+      "barcode": "",
+      "format": "2×LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/b109f08c-3368-4dff-9ab0-f11b27505eb8/front-500",
+      "tracklist": [
+        "Ki",
+        "Alpha",
+        "Blind Spots",
+        "Mutation",
+        "Biome Fest",
+        "Aria Math",
+        "Taswell",
+        "Beginning 2",
+        "Moog City 2",
+        "The End",
+        "Kyoto",
+        "Chirp",
+        "Mellohi",
+        "Stal",
+        "Eleven",
+        "Far",
+        "Intro"
+      ],
+      "disc": {
+        "pattern": "splatter",
+        "colors": [
+          "#85888a",
+          "#f1eee6"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:24:18.324Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "968fcf60-3a87-4929-8d60-74d766246292",
+        "url": "https://musicbrainz.org/release/968fcf60-3a87-4929-8d60-74d766246292",
+        "query": "c418",
+        "fetchedAt": "2026-12-30T18:24:23.008Z"
+      }
+    },
+    {
+      "id": "c9cd0a9b-9385-497c-aeaa-586726d52db9",
+      "kind": "vinyl",
+      "title": "DECIDE",
+      "artist": "Djo",
+      "year": 2022,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56/front-500",
+      "tracklist": [
+        "Runner",
+        "Gloom",
+        "Half Life",
+        "Fool",
+        "On and On",
+        "End of Beginning",
+        "I Want Your Video",
+        "Climax",
+        "Change",
+        "Is That All It Takes",
+        "Go for It",
+        "Figure You Out",
+        "Slither"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "a",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-25T07:25:56.597Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "de1ae079-0167-4ea4-96c9-a7a109ba1a56",
+        "url": "https://musicbrainz.org/release-group/de1ae079-0167-4ea4-96c9-a7a109ba1a56",
+        "query": "DJO",
+        "fetchedAt": "2026-12-25T07:26:00.310Z"
+      }
+    },
+    {
+      "id": "1b8d40d7-90b4-452c-b86d-573d8ed77a09",
+      "kind": "vinyl",
+      "title": "31 canciones de amor y una canción de Guaripolo",
+      "artist": "31 Minutos",
+      "year": 2004,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/9b991e53-7f64-356b-821a-bc11ba49ff4a/front-500",
+      "tracklist": [
+        "Experiencia Guaripolo",
+        "Yo nunca vi televisión",
+        "Al revés",
+        "Severlá",
+        "Cuéntanos",
+        "Doggy Style",
+        "El señor Interesante",
+        "La señora Interesante",
+        "Objeción denegada",
+        "Sólo Dios sabe que existen",
+        "Exterminadores de ratones",
+        "El dinosaurio Anacleto",
+        "Cebollón",
+        "Calurosa Navidad",
+        "El arrepentimiento de Juan Carlos Bodoque",
+        "Navidad en 31 minutos",
+        "Boing, boing, boing",
+        "El compromiso de maguito",
+        "Maguito explosivo",
+        "El conocido periodista Mario Hugo",
+        "Dimensión hermosa y desconocida",
+        "Rin raja",
+        "Cosas que buscan cosas",
+        "Nunca me he sacado un siete",
+        "Molinos de viento vampiros",
+        "Sueño imposible",
+        "Hielito",
+        "Papá te quiero",
+        "31 Minutos Big Band",
+        "Sopapiglobo, acompáñame con la guitarra",
+        "Mala"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": null,
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [
+        "favorito"
+      ],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:35:48.914Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "9b991e53-7f64-356b-821a-bc11ba49ff4a",
+        "url": "https://musicbrainz.org/release-group/9b991e53-7f64-356b-821a-bc11ba49ff4a",
+        "query": "31 minutos",
+        "fetchedAt": "2026-12-30T18:35:59.414Z"
+      }
+    },
+    {
+      "id": "6648bb92-70e7-42f1-90a1-876c5f548cff",
+      "kind": "vinyl",
+      "title": "31 Minutos",
+      "artist": "31 Minutos",
+      "year": 2003,
+      "pressingYear": null,
+      "country": "",
+      "label": "",
+      "catalogNumber": "",
+      "barcode": "",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/0bc238a5-8227-3a55-8efc-1b300eba235d/front-500",
+      "tracklist": [
+        "Qué te pasa, Policarpo",
+        "Canción de 31 Minutos",
+        "En el continente negro (Watussi)",
+        "Lala",
+        "Joven de espíritu",
+        "Señora, devuélvame la pelota o si no no sé qué haré",
+        "Terrible de frío",
+        "Bailan sin cesar",
+        "El baño molestoso",
+        "Martín",
+        "Tangananica‐Tangananá",
+        "Si yo fuera rico",
+        "Mi muñeca me habló",
+        "En una cómoda cómoda de Ciudad Cómoda",
+        "Calcetín con Rombos Man",
+        "No toquen esa consola",
+        "Me cortaron mal el pelo",
+        "Thank You Policarp for Your Information",
+        "They Cut Wrong My Hair",
+        "Yo vengo de Titirilquén",
+        "La estrella de Chañaral",
+        "Mi equilibrio espiritual",
+        "Los títeres",
+        "Diente blanco, no te vayas",
+        "Tengo miedo",
+        "Mico, el micófono",
+        "Situación compleja de sequedad",
+        "Yo opino",
+        "Quiero hacer mi show…",
+        "Yo nunca vi televisión (y luego sí pero después no)",
+        "Chao"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#faac3d",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "b",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:36:34.857Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "0bc238a5-8227-3a55-8efc-1b300eba235d",
+        "url": "https://musicbrainz.org/release-group/0bc238a5-8227-3a55-8efc-1b300eba235d",
+        "query": "31 minutos",
+        "fetchedAt": "2026-12-30T18:36:37.371Z"
+      }
+    },
+    {
+      "id": "17484304-f5a2-4f05-8069-0f43ca50a573",
+      "kind": "vinyl",
+      "title": "Tranquility Base Hotel + Casino",
+      "artist": "Arctic Monkeys",
+      "year": 2018,
+      "pressingYear": 2018,
+      "country": "Mundial",
+      "label": "Domino",
+      "catalogNumber": "WIGLP339X",
+      "barcode": "887828033935",
+      "format": "LP 12\"",
+      "cover": "https://coverartarchive.org/release-group/97ee3a0f-183b-4830-aa5c-45507a084d37/front-500",
+      "tracklist": [
+        "Star Treatment",
+        "One Point Perspective",
+        "American Sports",
+        "Tranquility Base Hotel + Casino",
+        "Golden Trunks",
+        "Four Out of Five",
+        "The World's First Ever Monster Truck Front Flip",
+        "Science Fiction",
+        "She Looks Like Fun",
+        "Batphone",
+        "The Ultracheese"
+      ],
+      "disc": {
+        "pattern": "solid",
+        "colors": [
+          "#171614"
+        ],
+        "translucent": false,
+        "labelColor": "#faa634",
+        "wear": 0
+      },
+      "discPhoto": null,
+      "tierId": "d290c450-08cb-493e-a149-c48a7190dac6",
+      "tags": [],
+      "notes": {
+        "why": "",
+        "avoid": ""
+      },
+      "status": "wanted",
+      "addedAt": "2026-12-30T18:37:51.017Z",
+      "source": {
+        "provider": "musicbrainz",
+        "externalId": "a84c04ff-465b-49d2-92de-c99167863fb6",
+        "url": "https://musicbrainz.org/release/a84c04ff-465b-49d2-92de-c99167863fb6",
+        "query": "arctic monkeys",
+        "fetchedAt": "2026-12-30T18:38:38.859Z"
       }
     }
   ]

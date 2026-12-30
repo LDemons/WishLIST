@@ -80,6 +80,8 @@ export function parseInput(raw: string): Parsed {
 const FORMAT: { [K in Kind]: string } = { vinyl: 'format:(*vinyl*)', cd: 'format:(*cd*)' }
 const quote = (s: string) => `"${s.replace(/["\\]/g, '')}"`
 
+/** Para comparar nombres: sin tildes, mayúsculas, espacios ni signos. */
+const bare = (s: string) => fold(s).replace(/[^\p{L}\p{N}]/gu, '')
 const wordsOf = (text: string) => text.split(/[\s/]+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
 
 /** El formato ordena, no filtra: MusicBrainz tiene pocos vinilos de muchos artistas. */
@@ -106,8 +108,8 @@ export interface MbRelease {
   disambiguation?: string
   'artist-credit'?: { name: string; joinphrase?: string; artist?: { name: string; 'sort-name': string } }[]
   'label-info'?: { 'catalog-number'?: string; label?: { name: string } }[]
-  'release-group'?: { id: string; 'primary-type'?: string; 'first-release-date'?: string }
-  'cover-art-archive'?: { count: number }
+  'release-group'?: { id: string; title?: string; 'primary-type'?: string; 'first-release-date'?: string }
+  'cover-art-archive'?: { count: number; front?: boolean }
   media?: { format?: string; tracks?: { number: string; title: string; recording?: { id: string } }[] }[]
 }
 
@@ -182,13 +184,12 @@ function latinArtist(credit: MbRelease['artist-credit'] = []) {
 
 /** El artista de nombre no latino que el texto menciona por cualquiera de sus nombres, y las palabras que sobran. */
 export function mentionedArtist(text: string, artists: MbArtist[]): { id: string; rest: string[] } | null {
-  const key = (w: string) => fold(w).replace(/[^\p{L}\p{N}]/gu, '')
   const words = wordsOf(text)
-  const typed = new Set(words.map(key))
+  const typed = new Set(words.map(bare))
   for (const a of artists.filter((a) => isForeign(a.name))) {
     for (const name of [a.name, a['sort-name'], ...(a.aliases ?? []).map((x) => x.name)]) {
-      const parts = wordsOf(name).map(key)
-      if (parts.length && parts.every((p) => typed.has(p))) return { id: a.id, rest: words.filter((w) => !parts.includes(key(w))) }
+      const parts = wordsOf(name).map(bare)
+      if (parts.length && parts.every((p) => typed.has(p))) return { id: a.id, rest: words.filter((w) => !parts.includes(bare(w))) }
     }
   }
   return null
@@ -224,6 +225,9 @@ export function describeMedia(media: { format?: string }[], wanted: Kind): { kin
   return { kind, format: `${times}LP ${discs[0]?.format?.match(/^(\d+)"/)?.[1] ?? '12'}"` }
 }
 
+/** "The Crux Deluxe": MusicBrainz la guarda junto a "The Crux", pero es otro disco, con otra portada. */
+const isExpanded = (r: MbRelease) => fold(r.title).startsWith(`${fold(r['release-group']?.title ?? r.title)} `)
+
 function toCandidate(r: MbRelease, wanted: Kind): Candidate {
   const label = r['label-info']?.find((l) => l.label && l.label.name !== '[no label]')
   return {
@@ -237,7 +241,7 @@ function toCandidate(r: MbRelease, wanted: Kind): Candidate {
     barcode: r.barcode ?? '',
     ...describeMedia(r.media ?? [], wanted),
     comment: r.disambiguation ?? '',
-    thumb: r['release-group'] ? `https://coverartarchive.org/release-group/${r['release-group'].id}/front-250` : null,
+    thumb: isExpanded(r) ? `https://coverartarchive.org/release/${r.id}/front-250` : r['release-group'] ? `https://coverartarchive.org/release-group/${r['release-group'].id}/front-250` : null,
   }
 }
 
@@ -247,16 +251,18 @@ const asAlbum = (c: Candidate, kind: Kind): Candidate =>
 /** Primero las ediciones en el formato pedido; después, una vez cada uno, los álbumes que no lo tienen. */
 export function toCandidates(releases: MbRelease[], wanted: Kind): Candidate[] {
   const editions = releases.filter((r) => !isPseudo(r) && r.media?.some((m) => isKind(m.format, wanted)))
-  const seen = new Set(editions.map((r) => r['release-group']?.id))
+  const titleOf = (r: MbRelease) =>
+    latinName(r.title, releases.filter((s) => s['release-group']?.id === r['release-group']?.id).map((from) => ({ title: from.title, from })))
+  // un grupo junta discos distintos: "The Crux" y "The Crux Deluxe"
+  const albumOf = new Map(releases.map((r) => [r, `${r['release-group']?.id} ${bare(titleOf(r))}`]))
+  const seen = new Set(editions.map((r) => albumOf.get(r)))
   const albums = releases.filter((r) => {
-    const group = r['release-group']?.id
-    return !seen.has(group) && seen.add(group)
-  })
+    const album = albumOf.get(r)
+    return !seen.has(album) && seen.add(album)
+    // con comentario ("deluxe") es una variante: que no represente al álbum si hay otra
+  }).map((r) => releases.find((s) => !s.disambiguation && albumOf.get(s) === albumOf.get(r)) ?? r)
   const isSingle = (r: MbRelease) => Number(r['release-group']?.['primary-type'] === 'Single')
-  const candidate = (r: MbRelease) => {
-    const siblings = releases.filter((s) => s['release-group']?.id === r['release-group']?.id)
-    return { ...toCandidate(r, wanted), title: latinName(r.title, siblings.map((from) => ({ title: from.title, from }))) }
-  }
+  const candidate = (r: MbRelease) => ({ ...toCandidate(r, wanted), title: titleOf(r) })
   return [
     ...editions.map(candidate),
     ...albums.toSorted((a, b) => isSingle(a) - isSingle(b)).map((r) => asAlbum(candidate(r), wanted)),
@@ -342,9 +348,10 @@ export async function fetchDetails(c: Candidate, base: WishlistItem, query: stri
   const group = r['release-group']
   const tracks = r.media?.flatMap((m) => m.tracks ?? []) ?? []
   const needsLatin = isPseudo(r) || [r.title, ...tracks.map((t) => t.title)].some(isForeign)
-  const siblings = needsLatin && group ? (await mb<{ releases?: MbRelease[] }>(`release?fmt=json&limit=100&inc=recordings&release-group=${group.id}`, signal))?.releases ?? [] : []
+  const siblings = (needsLatin || isExpanded(r)) && group ? (await mb<{ releases?: MbRelease[] }>(`release?fmt=json&limit=100&inc=recordings&release-group=${group.id}`, signal))?.releases ?? [] : []
   // las versiones de una canción comparten la grabación aunque cambie el título
   const songs = siblings.flatMap((from) => (from.media ?? []).flatMap((m) => m.tracks ?? []).map((t) => ({ title: t.title, recording: t.recording?.id, from })))
+  const ownCover = isExpanded(r) && [r, ...siblings].find((s) => bare(s.title) === bare(r.title) && s['cover-art-archive']?.front)
   const page = c.albumOnly && group ? { type: 'release-group', id: group.id } : { type: 'release', id: r.id }
   return {
     ...base,
@@ -359,7 +366,7 @@ export async function fetchDetails(c: Candidate, base: WishlistItem, query: stri
     barcode: full.barcode,
     format: full.format,
     // la portada del álbum, no la de la edición: en prensajes de color suele ser una foto de producto
-    cover: group ? `https://coverartarchive.org/release-group/${group.id}/front-500` : null,
+    cover: ownCover ? `https://coverartarchive.org/release/${ownCover.id}/front-500` : group ? `https://coverartarchive.org/release-group/${group.id}/front-500` : null,
     tracklist: tracks.slice(0, 80).map((t) => latinName(t.title, songs.filter((s) => s.recording === t.recording?.id))),
     // en un CD el comentario habla de la edición, no del color de la impresión
     disc: (full.kind === 'vinyl' && (suggestDisc(full.comment) ?? suggestDisc(hint))) || defaults(full.kind).disc,

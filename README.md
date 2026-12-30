@@ -89,7 +89,7 @@ Los valores están en [src/motion.ts](src/motion.ts) y al inicio de [src/styles.
 Acepta texto libre, número de catálogo, código de barras y enlaces de MusicBrainz o Discogs. De otras tiendas aprovecha las palabras del enlace.
 
 1. Busca el texto literal. Si no hay ediciones en el formato pedido, quita palabras como "vinilo azul splatter" y las usa para sugerir el color y ordenar las ediciones.
-2. Con varias ediciones muestra el selector; con una sola pasa directo al formulario. Después de las ediciones salen los álbumes que MusicBrainz no tiene en ese formato: de esos completa título, año, portada y canciones, y deja en blanco sello, país y catálogo.
+2. Con varias ediciones muestra el selector; con una sola pasa directo al formulario. Después de las ediciones salen los álbumes que MusicBrainz no tiene en ese formato: de esos completa título, año, portada y canciones, y deja en blanco sello, país y catálogo. Un original y su versión ampliada (*The Crux* y *The Crux Deluxe*) cuentan como dos álbumes, cada uno con su portada.
 3. Un artista se encuentra igual por su nombre original que por el latino (ヨルシカ o Yorushika). Título y canciones quedan como "romaji / inglés" con lo que haya en MusicBrainz; si no hay ninguna versión latina, queda el original.
 4. Deduce el color del comentario de la edición ("red transparent", "half black/half orange") con reglas, no con IA: es inmediato, gratis y tiene tests.
 5. Si MusicBrainz está ocupado reintenta. Si falla, se guarda con lo escrito.
